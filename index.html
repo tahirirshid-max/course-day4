@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>بناء المنتجات الرقمية بالذكاء الاصطناعي - اليوم الرابع</title>
+<link rel="stylesheet" href="fonts/gfonts.css">
+<style>
+:root{
+  --primary:#0F1B2D;
+  --primary-2:#1a2942;
+  --gold:#C4956A;
+  --gold-2:#a07a4f;
+  --highlight:#8B1A1A;
+  --highlight-2:#6b1313;
+  --accent:#2563eb;
+  --bg:#F7F4EF;
+  --paper:#FFFFFF;
+  --text:#1a1a1a;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --code-bg:#0d1117;
+  --code-fg:#e6edf3;
+  --code-key:#ff7b72;
+  --code-str:#a5d6ff;
+  --code-cmt:#8b949e;
+  --code-acc:#C4956A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{font-family:'Tajawal','Cairo',sans-serif;background:#222;color:var(--text);line-height:1.6}
+
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--paper);margin:24px auto;box-shadow:0 20px 60px rgba(0,0,0,.4);page-break-after:always;break-after:page}
+@media (max-width:1320px){body{overflow-x:hidden}.slide{transform:scale(calc(100vw / 1280));transform-origin:top center;margin:0 auto}}
+
+.s-head{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;border-bottom:2px solid var(--border);background:#fff;z-index:5}
+.s-head .brand{font-weight:900;font-size:18px;color:var(--primary)}
+.s-head .brand span{color:var(--gold)}
+.s-head .meta{font-size:13px;color:var(--muted);font-weight:500}
+.s-foot{position:absolute;bottom:0;left:0;right:0;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;border-top:1px solid var(--border);background:#fafafa;font-size:11px;color:#999;z-index:5}
+.s-foot .num{font-weight:700;color:var(--primary)}
+.s-body{position:absolute;top:54px;bottom:36px;left:0;right:0;padding:32px 52px;display:flex;flex-direction:column}
+
+.cover{background:radial-gradient(ellipse at top right,#1a2942 0%,var(--primary) 60%,#06101e 100%);color:#fff}
+.cover::before{content:'';position:absolute;top:-150px;left:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(196,149,106,.15) 0%,transparent 70%)}
+.cover::after{content:'';position:absolute;bottom:-120px;right:-120px;width:450px;height:450px;background:radial-gradient(circle,rgba(139,26,26,.12) 0%,transparent 70%)}
+.cover-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px}
+.cover-badge{display:inline-block;border:1.5px solid rgba(196,149,106,.5);color:var(--gold);font-size:14px;padding:8px 28px;border-radius:30px;margin-bottom:30px;letter-spacing:2px;background:rgba(196,149,106,.08)}
+.cover h1{font-size:84px;font-weight:900;line-height:1.1;letter-spacing:-2px;margin-bottom:8px}
+.cover h1 span{color:var(--gold)}
+.cover-line{width:90px;height:4px;background:var(--highlight);margin:24px auto;border-radius:2px}
+.cover-day{font-size:30px;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:14px}
+.cover-tagline{font-size:18px;color:var(--gold);background:rgba(196,149,106,.1);border:1px solid rgba(196,149,106,.3);padding:12px 32px;border-radius:10px;margin-top:20px;font-weight:700}
+.cover-stats{display:flex;gap:80px;margin-top:50px}
+.cover-stat .num{font-size:42px;font-weight:900;color:#fff;display:block}
+.cover-stat .lbl{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:1px}
+.cover-stat-divider{width:1px;background:rgba(255,255,255,.15);height:55px;align-self:center}
+.cover-foot{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.25);letter-spacing:3px}
+
+.s-pre{font-size:14px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.s-title{font-size:40px;font-weight:900;color:var(--primary);line-height:1.2;margin-bottom:10px}
+.s-title .acc{color:var(--highlight)}
+.s-sub{font-size:18px;color:var(--muted);font-weight:400;margin-bottom:18px;line-height:1.5}
+.s-divider{width:60px;height:4px;background:var(--gold);border-radius:2px;margin:6px 0 18px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+.card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.card-dark{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);color:#fff;border:none}
+.card-gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#fff;border:none}
+.card-red{background:linear-gradient(135deg,var(--highlight) 0%,var(--highlight-2) 100%);color:#fff;border:none}
+.card-soft{background:#fdf9f3;border:1.5px solid #e8dfd0}
+.card-num{font-size:22px;font-weight:900;color:var(--gold);line-height:1}
+.card-title{font-size:17px;font-weight:900;color:var(--primary)}
+.card-dark .card-title,.card-gold .card-title,.card-red .card-title{color:#fff}
+.card-text{font-size:14px;color:var(--muted);line-height:1.6}
+.card-dark .card-text,.card-gold .card-text,.card-red .card-text{color:rgba(255,255,255,.88)}
+
+.pill{display:inline-block;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;background:var(--gold);color:#fff}
+.pill-red{background:var(--highlight)}
+.pill-blue{background:var(--accent)}
+.pill-dark{background:var(--primary)}
+.pill-green{background:#16a34a}
+
+.r-ico{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--gold);color:#fff;margin-bottom:8px}
+.r-ico.dark{background:var(--primary)}
+.r-ico.red{background:var(--highlight)}
+.r-ico.blue{background:var(--accent)}
+.r-ico.green{background:#16a34a}
+
+.round-cover{background:linear-gradient(135deg,#0F1B2D 0%,#0a1322 100%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px}
+.round-cover .num-big{font-size:160px;font-weight:900;color:var(--gold);line-height:1;opacity:.18;position:absolute;top:80px;right:80px}
+.round-cover .pre{font-size:16px;color:var(--gold);letter-spacing:4px;margin-bottom:12px}
+.round-cover h2{font-size:60px;font-weight:900;line-height:1.2;margin-bottom:16px}
+.round-cover .sub{font-size:22px;color:rgba(255,255,255,.7);max-width:900px;margin:0 auto 24px}
+.round-cover .meta{display:inline-flex;gap:30px;background:rgba(196,149,106,.12);border:1px solid rgba(196,149,106,.3);padding:14px 32px;border-radius:30px;font-size:14px;color:var(--gold);font-weight:700;letter-spacing:1px}
+
+.shock{background:linear-gradient(135deg,var(--primary) 0%,#06101e 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 80px}
+.shock-tag{display:inline-block;background:var(--highlight);color:#fff;font-size:13px;font-weight:900;letter-spacing:4px;padding:7px 22px;border-radius:30px;margin-bottom:30px}
+.shock-num{font-size:160px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-4px;text-shadow:0 4px 30px rgba(196,149,106,.4)}
+.shock-num.smaller{font-size:120px}
+.shock-num.text{font-size:78px;letter-spacing:-2px}
+.shock-label{font-size:32px;color:#fff;font-weight:700;margin-top:14px;line-height:1.4;max-width:900px}
+.shock-context{font-size:18px;color:rgba(255,255,255,.6);margin-top:24px;max-width:780px;line-height:1.7}
+.shock-source{font-size:12px;color:rgba(255,255,255,.4);margin-top:30px;letter-spacing:2px}
+
+.idx-list{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.idx-row{display:flex;align-items:center;gap:18px;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:11px 18px;transition:.2s}
+.idx-row:hover{border-color:var(--gold);transform:translateX(-4px)}
+.idx-num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex-shrink:0}
+.idx-text{flex:1}
+.idx-text h4{font-size:16px;font-weight:900;color:var(--primary);margin-bottom:3px}
+.idx-text p{font-size:12px;color:var(--muted);line-height:1.5}
+.idx-time{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px;background:rgba(196,149,106,.1);padding:5px 12px;border-radius:20px;flex-shrink:0}
+
+.exercise{background:linear-gradient(135deg,#fdf4e3 0%,#fef9ee 100%);border:2px dashed var(--gold);border-radius:14px;padding:20px;margin-top:12px}
+.exercise .lbl{display:inline-block;background:var(--gold);color:#fff;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:10px;letter-spacing:1px}
+.exercise .item{font-size:14.5px;line-height:1.7;margin:6px 0;padding-right:26px;position:relative}
+.exercise .item::before{content:'✏️';position:absolute;right:0;top:0}
+
+.key{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#fff;padding:24px 32px;border-radius:16px;margin:12px 0;display:flex;align-items:center;gap:22px}
+.key-ico{font-size:54px;flex-shrink:0}
+.key h3{font-size:24px;font-weight:900;margin-bottom:6px}
+.key p{font-size:15px;line-height:1.6;opacity:.95}
+
+/* === CODE BOX (للبرومت + الكود) === */
+.code{background:var(--code-bg);color:var(--code-fg);border-radius:12px;padding:14px 22px 16px;font-family:'Consolas','Monaco','Courier New',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:right;overflow:auto;border:1px solid #30363d;position:relative;min-height:0}
+.code.rtl{direction:rtl;text-align:right;font-family:'Tajawal',sans-serif;font-size:13.5px;line-height:1.75}
+.code .k{color:var(--code-key);font-weight:700}
+.code .s{color:var(--code-str)}
+.code .c{color:var(--code-cmt);font-style:italic}
+.code .a{color:var(--code-acc);font-weight:700}
+.code-tag{position:absolute;top:10px;left:14px;font-size:10px;color:var(--code-acc);letter-spacing:2px;font-weight:900;font-family:'Tajawal',sans-serif;z-index:4}
+.code-tag.right{left:auto;right:14px}
+.code-copy-btn{position:absolute;top:7px;left:10px;background:rgba(196,149,106,.18);color:var(--code-acc);border:1px solid var(--code-acc);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;transition:all .18s;z-index:6;line-height:1.4}
+.code-copy-btn:hover{background:var(--code-acc);color:#0d1117}
+.code-copy-btn.copied{background:#16a34a;color:#fff;border-color:#16a34a}
+.code::-webkit-scrollbar{width:8px;height:8px}
+.code::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:4px}
+.code::-webkit-scrollbar-thumb{background:rgba(196,149,106,.45);border-radius:4px}
+.code::-webkit-scrollbar-thumb:hover{background:rgba(196,149,106,.75)}
+
+/* === COMPARE TABLE === */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;border-radius:14px;overflow:hidden;border:1.5px solid var(--border)}
+.cmp .col{padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.cmp .col.bad{background:linear-gradient(135deg,#fef2f2,#fee2e2);border-right:1.5px solid var(--border)}
+.cmp .col.good{background:linear-gradient(135deg,#f0fdf4,#dcfce7)}
+.cmp .col h3{font-size:18px;font-weight:900}
+.cmp .col.bad h3{color:var(--highlight)}
+.cmp .col.good h3{color:#15803d}
+.cmp .col ul{list-style:none;padding:0;margin-top:6px}
+.cmp .col li{padding:6px 0;font-size:14px;line-height:1.6;padding-right:24px;position:relative}
+.cmp .col.bad li::before{content:'❌';position:absolute;right:0}
+.cmp .col.good li::before{content:'✅';position:absolute;right:0}
+
+/* === FLOW DIAGRAM === */
+.flow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;padding:14px 0}
+.flow .node{flex:1;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:14px 8px;text-align:center;min-width:0}
+.flow .node .ico{font-size:30px;display:block;margin-bottom:6px}
+.flow .node .t{font-size:13px;font-weight:900;color:var(--primary)}
+.flow .node .s{font-size:11px;color:var(--muted);margin-top:3px}
+.flow .arr{color:var(--gold);font-size:24px;font-weight:900;flex-shrink:0}
+.flow .node.dark{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:var(--primary)}
+.flow .node.dark .t{color:#fff}
+.flow .node.dark .s{color:rgba(255,255,255,.7)}
+
+/* === GLOSSARY GRID (شريحة المصطلحات) === */
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:1;min-height:0}
+.gloss-card{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;border-right:4px solid var(--gold)}
+.gloss-card .ico{font-size:22px;flex-shrink:0;line-height:1}
+.gloss-card .body{flex:1;min-width:0}
+.gloss-card .term{font-size:13px;font-weight:900;color:var(--primary);margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gloss-card .term .en{font-size:10.5px;color:var(--gold);font-weight:700;direction:ltr}
+.gloss-card .def{font-size:11.5px;color:var(--muted);line-height:1.5}
+.gloss-card.k1{border-right-color:var(--accent)}
+.gloss-card.k2{border-right-color:var(--highlight)}
+.gloss-card.k3{border-right-color:#16a34a}
+
+/* === SIMPLE EXPLAIN BOX (تعريف سريع داخل الشرائح) === */
+.def-chip{display:inline-block;background:#fff8ed;border:1px dashed var(--gold);border-radius:8px;padding:6px 10px;font-size:11.5px;color:var(--primary);margin:4px 0}
+.def-chip strong{color:var(--gold);font-weight:900}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step-row{display:flex;gap:14px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px 16px;align-items:flex-start}
+.step-row .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-row .body{flex:1}
+.step-row .body h5{font-size:15px;font-weight:900;color:var(--primary);margin-bottom:3px}
+.step-row .body p{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* === STEP CARD WITH PROMPT (شريحة 8 الجديدة) === */
+.step-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.step-card.highlight{border-color:var(--gold);background:linear-gradient(135deg,#fdf9f3,#fff);box-shadow:0 4px 14px rgba(196,149,106,.18)}
+.step-card .sc-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.step-card .sc-n{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-card .sc-h{font-size:13.5px;font-weight:900;color:var(--primary);flex:1;line-height:1.3}
+.step-card .sc-tag{font-size:9.5px;font-weight:900;color:#fff;background:var(--accent);padding:3px 8px;border-radius:10px;letter-spacing:.5px;flex-shrink:0;white-space:nowrap}
+.step-card .sc-tag.manual{background:var(--muted)}
+.step-card .code{flex:1;min-height:0;border-radius:8px}
+
+/* === LANDING WIREFRAME (شريحة 12) === */
+.wf{display:flex;flex-direction:column;gap:6px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px;flex:1;min-height:0}
+.wf-row{background:#fdf9f3;border:1.5px solid #e8dfd0;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+.wf-row.hero{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;padding:18px 14px}
+.wf-row .lbl{font-size:11px;font-weight:900;background:var(--gold);color:#fff;padding:3px 8px;border-radius:6px;letter-spacing:1px;flex-shrink:0}
+.wf-row .desc{font-size:12.5px;color:var(--muted);flex:1}
+.wf-row.hero .desc{color:rgba(255,255,255,.85);font-size:13.5px;font-weight:600}
+
+/* === PRICE PLANS (شريحة 17) === */
+.plans{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;flex:1;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.plan.featured{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:var(--gold);transform:translateY(-6px)}
+.plan .badge{position:absolute;top:-12px;right:50%;transform:translateX(50%);background:var(--gold);color:#fff;font-size:11px;font-weight:900;padding:4px 14px;border-radius:14px;letter-spacing:1px}
+.plan h4{font-size:18px;font-weight:900;color:var(--primary)}
+.plan.featured h4{color:#fff}
+.plan .price{font-size:34px;font-weight:900;color:var(--highlight);margin:4px 0}
+.plan.featured .price{color:var(--gold)}
+.plan .price small{font-size:13px;color:var(--muted);font-weight:500}
+.plan.featured .price small{color:rgba(255,255,255,.6)}
+.plan ul{list-style:none;padding:0;margin-top:6px}
+.plan li{font-size:13px;padding:5px 22px 5px 0;position:relative;color:#374151;line-height:1.5}
+.plan.featured li{color:rgba(255,255,255,.92)}
+.plan li::before{content:'✓';position:absolute;right:0;color:var(--gold);font-weight:900;font-size:15px}
+
+/* === CHANNELS TABLE (شريحة 21) === */
+.ch-table{display:flex;flex-direction:column;gap:8px;flex:1}
+.ch-row{display:grid;grid-template-columns:36px 2fr 1fr 1fr 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.ch-row.head{background:var(--primary);color:#fff;font-weight:900;font-size:12px;letter-spacing:1px}
+.ch-row .rank{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ch-row.head .rank{background:transparent;color:#fff}
+.ch-row .name{font-weight:700;color:var(--primary)}
+.ch-row.head .name{color:#fff}
+.ch-row .meter{display:inline-block;width:50px;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;vertical-align:middle;margin-left:6px}
+.ch-row .meter span{display:block;height:100%;background:var(--gold);border-radius:4px}
+
+/* === 30-DAY PLAN (شريحة 28) === */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+.week{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.week .wn{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:2px}
+.week h5{font-size:16px;font-weight:900;color:var(--primary);line-height:1.3}
+.week p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px;flex:1}
+.week .tag{font-size:10px;font-weight:900;color:#fff;background:var(--highlight);padding:3px 9px;border-radius:8px;align-self:flex-start;margin-top:4px;letter-spacing:1px}
+.week.first{border-top:4px solid var(--gold)}
+.week.second{border-top:4px solid var(--accent)}
+.week.third{border-top:4px solid #16a34a}
+.week.fourth{border-top:4px solid var(--highlight)}
+
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always}}
+
+/* === FULLSCREEN MODE === */
+#fs-btn{position:fixed;top:14px;left:14px;z-index:9999;background:var(--gold);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#fs-counter{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:700;z-index:9999;display:none}
+body.presenting{background:#000;overflow:hidden}
+body.presenting .slide{display:none;margin:0}
+body.presenting .slide.active{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--fs-scale,1));transform-origin:center;box-shadow:none}
+body.presenting .slide.active.round-cover,
+body.presenting .slide.active.shock,
+body.presenting .slide.active.cover{display:flex}
+</style>
+</head>
+<body>
+<button id="fs-btn" onclick="toggleFS()" title="ملء الشاشة (F)">⛶</button>
+<div id="fs-counter">1 / 39</div>
+
+<!-- ============== 01 · COVER ============== -->
+<section class="slide cover">
+  <div class="cover-wrap">
+    <span class="cover-badge">🚀 يوم 4 من 5 · يوم الإطلاق</span>
+    <h1>اليوم نُطلق <span>— لا نختبئ</span></h1>
+    <div class="cover-line"></div>
+    <div class="cover-day">من «يعمل على جهازي» إلى «أوّل 10 عملاء حقيقيين»</div>
+    <div class="cover-tagline">6 جولات · 6 برومتات جديدة (6→11) · رابط حيّ + صفحة هبوط + تسجيل دخول Google + أوّل ردود فعل</div>
+    <div class="cover-stats">
+      <div class="cover-stat"><span class="num">1</span><span class="lbl">رابط حيّ</span></div>
+      <div class="cover-stat-divider"></div>
+      <div class="cover-stat"><span class="num">10</span><span class="lbl">رسائل إطلاق</span></div>
+      <div class="cover-stat-divider"></div>
+      <div class="cover-stat"><span class="num">∞</span><span class="lbl">حلقة تحسين</span></div>
+    </div>
+  </div>
+  <div class="cover-foot">المنتجات الرقمية · مدعومة بالذكاء الاصطناعي · اليوم الرابع · يوم الإطلاق</div>
+</section>
+
+<!-- ============== 02 · RECAP DAY 3 ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">عودة لأمس</div></div>
+  <div class="s-foot"><span>اليوم الرابع · ملخّص اليوم الثالث</span><span class="num">02 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">📅 ما الذي تملكه الآن؟</div>
+    <h2 class="s-title">نهاية يوم البناء = <span class="acc">بداية يوم الإطلاق</span></h2>
+    <div class="s-divider"></div>
+    <p class="s-sub">أمس بنيت — اليوم تُطلق. لكن انتبه: <strong>95% من رواد الأعمال يقفون هنا ولا يُطلقون أبداً</strong>. اليوم نكسر هذا الحاجز.</p>
+    <div class="grid-3" style="flex:1;gap:14px">
+      <div class="card card-soft" style="padding:16px"><div class="r-ico dark">📓</div><div class="card-title">project_memory.md</div><div class="card-text">5 أقسام منظّمة · المنتج · العميل · القرارات التقنية · الممارسات · المصادر.</div></div>
+      <div class="card card-soft" style="padding:16px"><div class="r-ico">🧠</div><div class="card-title">~/BRAIN.md</div><div class="card-text">عقلك الشخصي الأم · يستدعى مع كل برومت · يعرف من أنت في كل مشروع.</div></div>
+      <div class="card card-soft" style="padding:16px"><div class="r-ico red">⚙️</div><div class="card-title">app.py + data.db</div><div class="card-text">خادم Flask يعمل · Routes جاهزة · SQLite يحفظ النتائج.</div></div>
+      <div class="card card-soft" style="padding:16px"><div class="r-ico blue">🎨</div><div class="card-title">templates + static</div><div class="card-text">واجهة عربية RTL أنيقة · Tajawal · زرّ رئيسي واحد · متجاوبة.</div></div>
+      <div class="card card-soft" style="padding:16px"><div class="r-ico">🧩</div><div class="card-title">5 برومتات احترافية</div><div class="card-text">قابلة لإعادة الاستخدام · تستدعي الذاكرة + العقل + الكود.</div></div>
+      <div class="card card-red" style="padding:16px"><div class="r-ico" style="background:#fff;color:var(--highlight)">⚠️</div><div class="card-title">الفجوة الكبرى</div><div class="card-text">منتجك الآن يعمل على <code>localhost:5000</code> فقط. لا أحد يراه. <strong>هنا يبدأ اليوم.</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 03 · INDEX ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">فهرس اليوم الرابع</div></div>
+  <div class="s-foot"><span>اليوم الرابع · خريطة الإطلاق</span><span class="num">03 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">6 جولات · يوم تنفيذي 100% · كل جولة = برومت + إنجاز خارج جهازك</div>
+    <h2 class="s-title" style="margin-bottom:6px">رحلتك في <span class="acc">يوم الإطلاق</span></h2>
+    <div class="s-divider" style="margin:4px 0 10px"></div>
+    <div class="idx-list" style="gap:5px">
+      <div class="idx-row" style="background:#fdf9f3;border-color:var(--gold)">
+        <div class="idx-num" style="background:var(--gold);color:#fff;font-size:14px">📖</div>
+        <div class="idx-text"><h4>قاموس المصطلحات — قبل أن نبدأ</h4><p>10 كلمات تقنية ستسمعها اليوم · شرح بلغة بسيطة (لمن لم يسمعها من قبل)</p></div>
+        <div class="idx-time">10د</div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">1</div>
+        <div class="idx-text"><h4>النشر للسحابة — منتجك يحصل على عنوان حقيقي</h4><p>Render مجاناً · GitHub · من جهازك إلى رابط يفتح من جوّال أيّ شخص</p></div>
+        <div class="idx-time">50د</div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">2</div>
+        <div class="idx-text"><h4>صفحة الهبوط — أوّل 5 ثوانٍ تقرّر كل شيء</h4><p>5 أقسام تبيع · Hero + مشكلة + حل + دليل + CTA</p></div>
+        <div class="idx-time">45د</div>
+      </div>
+      <div class="idx-row" style="border-right:3px solid var(--accent)">
+        <div class="idx-num" style="background:var(--accent);color:#fff">🔐</div>
+        <div class="idx-text"><h4>تسجيل الدخول بـ Google — بوّابة منتجك</h4><p>كيف يدخل المستخدم بنقرة واحدة · OAuth · حماية بيانات كل مستخدم على حدة</p></div>
+        <div class="idx-time">45د</div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">4</div>
+        <div class="idx-text"><h4>التسعير — رقم نفسي قبل أن يكون رياضياً</h4><p>3 مدارس تسعير · الخطّة الثلاثيّة · لماذا الوسط دائماً يُختار</p></div>
+        <div class="idx-time">35د</div>
+      </div>
+      <div class="idx-row" style="border-right:3px solid var(--gold)">
+        <div class="idx-num" style="background:var(--gold);color:#fff">★</div>
+        <div class="idx-text"><h4>أوّل 10 عملاء — Do things that don't scale</h4><p>5 قنوات للرائد العربي · قالب رسالة الإطلاق · 10 رسائل مخصّصة</p></div>
+        <div class="idx-time">50د</div>
+      </div>
+      <div class="idx-row">
+        <div class="idx-num">6</div>
+        <div class="idx-text"><h4>حلقة التحسين — الإطلاق ليس النهاية</h4><p>4 أسئلة لكل مستخدم · تحديث BRAIN.md تلقائياً · خطّة الـ30 يوماً</p></div>
+        <div class="idx-time">45د</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 04 · GLOSSARY (المصطلحات) ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">قبل أن نبدأ · قاموس المتدرّب</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 10 كلمات ستسمعها اليوم — اعرفها أوّلاً</span><span class="num">04 / 39</span></div>
+  <div class="s-body" style="padding:22px 40px 14px">
+    <div class="s-pre">📖 لو سمعت كلمة لم تفهمها اليوم — ارجع لهذه الشريحة فوراً</div>
+    <h2 class="s-title" style="font-size:30px;margin-bottom:6px">10 مصطلحات · <span class="acc">شرح بلغة الجدّة</span></h2>
+    <div class="s-divider" style="margin:4px 0 10px"></div>
+    <div class="gloss">
+      <div class="gloss-card"><div class="ico">💻</div><div class="body"><div class="term">localhost <span class="en">/ ˈلوكال‑هوست/</span></div><div class="def">جهازك أنت فقط. عندما يعمل البرنامج «على localhost» يعني <strong>لا أحد يراه إلّا أنت</strong>. هدف اليوم: نخرج منه.</div></div></div>
+      <div class="gloss-card"><div class="ico">☁️</div><div class="body"><div class="term">السحابة <span class="en">/ Cloud /</span></div><div class="def">حاسوب قوي تأجره من شركة (Render مثلاً) ليُشغّل برنامجك 24 ساعة. لست أنت من يُشغّله — هم.</div></div></div>
+      <div class="gloss-card k1"><div class="ico">🔗</div><div class="body"><div class="term">URL · رابط <span class="en">/ يو‑آر‑إل /</span></div><div class="def">العنوان الذي تكتبه في المتصفّح ليفتح موقعك. مثل: <code style="font-size:10.5px;direction:ltr">my-app.onrender.com</code>. هدف اليوم: تحصل على واحد.</div></div></div>
+      <div class="gloss-card"><div class="ico">📦</div><div class="body"><div class="term">Git <span class="en">/ جِت /</span></div><div class="def">برنامج يحفظ كل تعديل تكتبه في الكود — كأنّه «حفظ تلقائي» مع تاريخ. يسمح لك بالعودة لأيّ نسخة قديمة.</div></div></div>
+      <div class="gloss-card"><div class="ico">🐙</div><div class="body"><div class="term">GitHub <span class="en">/ جِت‑هَب /</span></div><div class="def">موقع على الإنترنت تحفظ فيه كودك (مثل Google Drive لكن للمبرمجين). Render يقرأ كودك من هنا تلقائياً.</div></div></div>
+      <div class="gloss-card"><div class="ico">📁</div><div class="body"><div class="term">Repository · مستودع <span class="en">/ ريبو /</span></div><div class="def">مجلّد مشروعك على GitHub. كل مشروع له مستودع واحد — يحوي كل ملفّاته وتاريخ تعديلاتها.</div></div></div>
+      <div class="gloss-card k2"><div class="ico">🚀</div><div class="body"><div class="term">Deploy · نشر <span class="en">/ دِيپلوي /</span></div><div class="def">عمليّة نقل برنامجك من جهازك إلى السحابة ليصبح متاحاً للناس على رابط. اليوم سننشر مرّة واحدة فقط.</div></div></div>
+      <div class="gloss-card"><div class="ico">⚙️</div><div class="body"><div class="term">Terminal · الطرفية <span class="en">/ تيرمينال /</span></div><div class="def">النافذة السوداء التي تكتب فيها أوامر للحاسوب مباشرة (بدل النقر بالفأرة). تفتحها من VS Code: <strong>Terminal → New Terminal</strong>.</div></div></div>
+      <div class="gloss-card k3"><div class="ico">🔐</div><div class="body"><div class="term">OAuth <span class="en">/ أو‑أوث /</span></div><div class="def">طريقة تسمح للمستخدم بتسجيل الدخول لموقعك بحسابه في Google أو Apple — دون أن تعرف كلمة سرّه. (سنستخدمها في الجولة 3).</div></div></div>
+      <div class="gloss-card"><div class="ico">🤖</div><div class="body"><div class="term">Agent · وكيل ذكي <span class="en">/ إيجِنت /</span></div><div class="def">نمط في Copilot/Antigravity يقرأ ملفّاتك ويعدّلها وينفّذ أوامر بنفسه — لا يكتفي بالاقتراح. كل برومتاتنا اليوم تعمل في هذا النمط.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 05 · ROUND 1 COVER ============== -->
+<section class="slide round-cover">
+  <div class="num-big">1</div>
+  <div>
+    <div class="pre">الجولة الأولى</div>
+    <h2>النشر للسحابة<br><span style="color:var(--gold)">— من localhost إلى العالم</span></h2>
+    <p class="sub">منتجك يعمل على جهازك = منتج خفيّ. حتى يكون موجوداً يحتاج <strong style="color:var(--gold)">URL</strong> يفتح من جوّال أيّ شخص في العالم. اليوم نمنحه هذا العنوان — مجاناً.</p>
+    <div class="meta"><span>⏱ 50 دقيقة</span><span>☁️ Render</span><span>🔗 رابط حيّ</span></div>
+  </div>
+</section>
+
+<!-- ============== 05 · SHOCK — NO URL = NO PRODUCT ============== -->
+<section class="slide shock">
+  <div class="shock-tag">⚡ الحقيقة المرّة</div>
+  <div class="shock-num text">إن لم يكن له URL</div>
+  <div class="shock-label">— فهو غير موجود</div>
+  <div class="shock-context">
+    عندما تخبر صديقك «بنيت تطبيقاً!» وتقول «على جهازي» — في عقله: <strong style="color:var(--gold)">لم تبنِ شيئاً بعد</strong>. المنتج الذي لا رابط له لا يمكن تسويقه، ولا مشاركته، ولا اختباره على غريب. <em>الإطلاق ليس مرحلة لاحقة — هو شرط الوجود.</em>
+  </div>
+  <div class="shock-source">— Paul Graham · "Launch Now" · Y Combinator Essays</div>
+</section>
+
+<!-- ============== 06 · 3 HOSTING PLATFORMS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · اختيار المنصة</div></div>
+  <div class="s-foot"><span>اليوم الرابع · مقارنة 3 منصّات</span><span class="num">07 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">☁️ 3 منصّات استضافة مجانية تدعم Flask</div>
+    <h2 class="s-title">اختيارنا اليوم: <span class="acc">Render</span></h2>
+    <div class="s-divider"></div>
+    <div class="def-chip" style="margin:0 0 8px"><strong>تعريف سريع · «منصّة استضافة»:</strong> شركة تأجّر لك حاسوباً قويّاً يُشغّل برنامجك على الإنترنت 24 ساعة. أنت ترفع كودك — هي تُشغّله. <strong>Flask</strong> = إطار عمل Python بسيط لبناء مواقع الويب (الذي بنينا به منتجنا في اليوم الثالث).</div>
+    <div class="grid-3" style="flex:1;gap:14px">
+      <div class="card" style="border-top:5px solid var(--gold);position:relative">
+        <span class="pill" style="position:absolute;top:-12px;right:16px">★ المُختار</span>
+        <div class="card-title" style="font-size:20px;margin-top:4px">Render</div>
+        <div class="card-text" style="font-size:13px"><strong>السعر:</strong> مجاني (750س/شهر)<br><strong>سهولة النشر:</strong> ممتازة<br><strong>الحدود:</strong> ينام بعد 15د خمول<br><strong>توافق Flask:</strong> أصلي + gunicorn<br><strong>بطاقة ائتمان:</strong> غير مطلوبة<br><strong>GitHub:</strong> ربط تلقائي</div>
+      </div>
+      <div class="card card-soft">
+        <div class="card-title" style="font-size:20px">Railway</div>
+        <div class="card-text" style="font-size:13px"><strong>السعر:</strong> $5 ائتمان مجاني<br><strong>سهولة النشر:</strong> ممتازة جداً<br><strong>الحدود:</strong> تنتهي بعد $5<br><strong>توافق Flask:</strong> أصلي<br><strong>بطاقة ائتمان:</strong> مطلوبة لاحقاً<br><strong>GitHub:</strong> ربط تلقائي</div>
+      </div>
+      <div class="card card-soft">
+        <div class="card-title" style="font-size:20px">PythonAnywhere</div>
+        <div class="card-text" style="font-size:13px"><strong>السعر:</strong> مجاني للأبد<br><strong>سهولة النشر:</strong> الأبسط<br><strong>الحدود:</strong> نطاق فرعي فقط<br><strong>توافق Flask:</strong> أصلي<br><strong>بطاقة ائتمان:</strong> غير مطلوبة<br><strong>GitHub:</strong> يدوي (git pull)</div>
+      </div>
+    </div>
+    <div class="key" style="margin-top:14px;padding:14px 22px"><div class="key-ico" style="font-size:36px">🎯</div><div><h3 style="font-size:17px;margin:0 0 3px">لماذا Render اليوم؟</h3><p style="font-size:14px;margin:0">يجمع <strong>3 ميّزات في وقت واحد</strong>: مجاني بلا بطاقة + ربط GitHub تلقائي + يدعم gunicorn (الإنتاج الحقيقي). النوم بعد 15 دقيقة خمول مقبول لمنتج بـ 10 مستخدمين أوائل.<br><strong style="color:var(--gold)">📌 ملاحظة الترقية:</strong> الباقة المجانية (Hobby) تكفي حتى أوّل 100 مستخدم. ترقية Pro ($25/شهر) قرار يُؤجَّل لما بعد <strong>أوّل عميل دافع</strong> — لا تشتر بنية لا تحتاجها بعد.</p></div></div>
+  </div>
+</section>
+
+<!-- ============== 08 · URL ANATOMY · ما شكل الرابط الحيّ؟ ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · شكل الرابط</div></div>
+  <div class="s-foot"><span>اليوم الرابع · قبل أن تنشر — اعرف الشكل النهائي للرابط الذي ستحصل عليه</span><span class="num">08 / 39</span></div>
+  <div class="s-body" style="padding:22px 40px 14px">
+    <div class="s-pre">🔗 «إلى أين يذهب موقعي؟» · هذا السؤال يجب أن يُجاب قبل أيّ خطوة تقنيّة</div>
+    <h2 class="s-title" style="font-size:28px;margin-bottom:6px">شكل رابطك الحيّ · <span class="acc">مفكَّكاً قطعة قطعة</span></h2>
+    <div class="s-divider" style="margin:4px 0 14px"></div>
+
+    <!-- مثال الرابط مفكّك بصريّاً -->
+    <div style="background:#0d1117;color:#e6edf3;border-radius:14px;padding:22px 28px;text-align:center;direction:ltr;font-family:'JetBrains Mono',monospace;margin-bottom:14px">
+      <div style="font-size:32px;letter-spacing:1px;line-height:1.4">
+        <span style="color:#7ee787">https://</span><span style="color:#ffa657;background:#3d2c00;padding:2px 8px;border-radius:6px">my-app</span><span style="color:#79c0ff">.onrender.com</span>
+      </div>
+      <div style="display:flex;justify-content:space-around;font-size:11.5px;margin-top:14px;direction:rtl;font-family:Tajawal">
+        <div style="flex:1;color:#7ee787"><strong>https://</strong><br><span style="color:#8b949e">آمن · مجاني · يضيفه Render تلقائياً</span></div>
+        <div style="flex:1;color:#ffa657"><strong>my-app</strong><br><span style="color:#8b949e">اسم خدمتك · أنت تختاره في render.yaml</span></div>
+        <div style="flex:1;color:#79c0ff"><strong>.onrender.com</strong><br><span style="color:#8b949e">نطاق Render المجاني · لا يمكن تغييره (إلا بدومين خاص)</span></div>
+      </div>
+    </div>
+
+    <!-- 3 بطاقات شرح -->
+    <div class="grid-3" style="gap:10px">
+      <div class="card card-soft" style="padding:12px"><div class="card-title" style="font-size:14px">🎯 الاسم الذي ستختاره</div><div class="card-text" style="font-size:12px">يجب أن يكون: <strong>صغيراً · بأحرف إنجليزية صغيرة · بدون مسافات · بدون رموز</strong>. مثال جيّد: <code style="background:rgba(0,0,0,.15);padding:1px 4px;border-radius:3px">qari-ai</code>. مثال سيّئ: <code style="background:rgba(0,0,0,.15);padding:1px 4px;border-radius:3px">قارئ_AI 2</code>.</div></div>
+      <div class="card card-soft" style="padding:12px"><div class="card-title" style="font-size:14px">⚠️ الاسم فريد عالميّاً</div><div class="card-text" style="font-size:12px">إن كان شخص آخر سبقك واستخدم <code style="background:rgba(0,0,0,.15);padding:1px 4px;border-radius:3px">my-app</code> — Render سيرفض. الحلّ: أضف رمزاً مميّزاً (اسمك): <code style="background:rgba(0,0,0,.15);padding:1px 4px;border-radius:3px">my-app-taher</code>.</div></div>
+      <div class="card card-gold" style="padding:12px"><div class="card-title" style="font-size:14px">💡 لاحقاً: دومين خاص</div><div class="card-text" style="font-size:12px">عندما يصبح لك أوّل عميل دافع، اشترِ دومين بـ $10/سنة (مثل <code style="background:rgba(255,255,255,.2);padding:1px 4px;border-radius:3px">qari.ai</code>) واربطه. اليوم: نكتفي بـ <code style="background:rgba(255,255,255,.2);padding:1px 4px;border-radius:3px">.onrender.com</code> مجاناً.</div></div>
+    </div>
+
+    <div class="def-chip" style="margin-top:10px;padding:9px 14px;font-size:12px"><strong>📝 افعل الآن — قبل أيّ كود:</strong> اكتب اسم خدمتك في ورقة بجانبك. ستحتاجه في render.yaml وفي إعدادات Google لاحقاً. <strong>اختر مرّة واحدة — لا يمكن تغييره بسهولة.</strong></div>
+  </div>
+</section>
+
+<!-- ============== 09 · PROMPT 6 — PREPARE FOR DEPLOYMENT ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · برومت 6</div></div>
+  <div class="s-foot"><span>اليوم الرابع · أوّل برومت في يوم الإطلاق</span><span class="num">09 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🛠️ برومت رقم 6 من 10 — تجهيز المشروع للنشر</div>
+    <h2 class="s-title" style="font-size:30px">برومت <span class="acc">«جهّز مشروعي للنشر على Render»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق · مع app.py + project_memory.md مفتوحَين</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> — لتعرف مستواي وأسلوبي.<br>
+        ◆ <span class="s">@project_memory.md</span> — لتعرف المنتج وقراراته التقنية.<br>
+        ◆ <span class="s">@app.py</span> — الكود الحالي الذي يعمل على localhost.<br><br>
+        <span class="c"># المهمة</span><br>
+        جهّز المشروع للنشر على <strong>Render</strong> — مع التزام كامل بأن لا يكسر الكود الحالي:<br><br>
+        <span class="a">## 1. ملفّات النشر</span><br>
+        أنشئ لي:<br>
+        ◆ <span class="s">requirements.txt</span> — يحتوي flask + gunicorn + أيّ مكتبة أستخدمها فعلياً (افحص imports في app.py).<br>
+        ◆ <span class="s">.gitignore</span> — يستثني: data.db · .env · __pycache__ · venv.<br>
+        ◆ <span class="s">.env.example</span> — مثال لكل متغيّر بيئة بدون قِيَم حقيقية.<br>
+        <span class="c"># ملاحظة: render.yaml سننشئه في الشريحة التالية (الخطوة 4) — لا تنشئ Procfile.</span><br><br>
+        <span class="a">## 2. تعديلات على app.py</span><br>
+        ◆ غيّر <span class="s">app.run(debug=True)</span> إلى <span class="s">app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))</span>.<br>
+        ◆ مسار قاعدة البيانات: استخدم <span class="s">os.path.join(os.path.dirname(__file__), 'data.db')</span>.<br>
+        ◆ أيّ مفتاح سرّي → <span class="s">os.environ.get('SECRET_KEY')</span>.<br>
+        ◆ <strong>لا تحذف</strong> أيّ Route موجود — فقط أضِف ما يلزم للإنتاج.<br><br>
+        <span class="c"># مخرجات مطلوبة</span><br>
+        1. الكود الكامل لكل ملف جديد.<br>
+        2. قائمة بالتعديلات على app.py (سطر-بسطر).<br>
+        3. تذكير بقائمة env vars التي يجب إضافتها في Render dashboard.<br><br>
+        <span class="c"># ممنوعات</span><br>
+        ◆ لا تستخدم Postgres أو أيّ قاعدة بيانات جديدة — نبقى على SQLite.<br>
+        ◆ لا تضف Docker — التعقيد عدوّ الإطلاق الأوّل.<br>
+        ◆ لا تغيّر بنية المجلّدات.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 08 · 6 DEPLOYMENT STEPS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · 6 خطوات للنشر</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 6 برومتات/أوامر · كلّها قابلة للنسخ والتشغيل في Antigravity أو Copilot</span><span class="num">10 / 39</span></div>
+  <div class="s-body" style="padding:22px 40px 14px">
+    <div class="s-pre">🤖 كل خطوة = برومت أو أمر جاهز · انسخ ← الصق في Copilot Chat / Antigravity Agent / الطرفية</div>
+    <h2 class="s-title" style="font-size:28px;margin-bottom:6px">6 خطوات للنشر · <span class="acc">مؤتمتة بالكامل</span></h2>
+    <div class="s-divider" style="margin:4px 0 12px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:10px;flex:1;min-height:0">
+
+      <!-- خطوة 1 -->
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">1</span><span class="sc-h">أنشئ مستودع GitHub</span><span class="sc-tag">⌨️ Terminal · gh CLI</span></div>
+        <div class="code" style="font-size:11.5px;padding:10px 14px;line-height:1.55"><span class="c"># تأكّد من تثبيت gh: brew install gh ثم gh auth login</span><br>gh repo create <span class="s">my-project</span> --public --source=. --remote=origin --push</div>
+      </div>
+
+      <!-- خطوة 2 -->
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">2</span><span class="sc-h">برومت بديل (بدون gh)</span><span class="sc-tag">🤖 Copilot Agent</span></div>
+        <div class="code rtl" style="font-size:11.5px;padding:10px 14px;line-height:1.6">شغّل في الطرفية بالترتيب وأبلغني بأيّ خطأ:<br><span class="s" style="direction:ltr;display:inline-block">git init &amp;&amp; git add . &amp;&amp; git commit -m "deploy" &amp;&amp; git branch -M main &amp;&amp; git remote add origin &lt;URL&gt; &amp;&amp; git push -u origin main</span></div>
+      </div>
+
+      <!-- خطوة 3 -->
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">3</span><span class="sc-h">سجّل في Render (مرّة واحدة)</span><span class="sc-tag manual">👤 يدوي · 30ث</span></div>
+        <div class="code rtl" style="font-size:11.5px;padding:10px 14px;line-height:1.6"><span class="c"># الفعل الوحيد اليدوي في الرحلة كلّها</span><br>افتح <span class="s">render.com</span> ← Sign Up with GitHub ← امنح صلاحية الوصول للمستودع. <strong style="color:var(--code-acc)">لا بطاقة ائتمان مطلوبة.</strong></div>
+      </div>
+
+      <!-- خطوة 4 -->
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">4</span><span class="sc-h">برومت render.yaml (Blueprint)</span><span class="sc-tag">🤖 Copilot Agent</span></div>
+        <div class="code rtl" style="font-size:11.5px;padding:10px 14px;line-height:1.6">أنشئ <span class="s">render.yaml</span> في الجذر لخدمة web من Python: name=<span class="s">my-app</span> · env=python · plan=free · buildCommand=<span class="s">pip install -r requirements.txt</span> · startCommand=<span class="s">gunicorn app:app</span> · branch=main.</div>
+      </div>
+
+      <!-- خطوة 5 -->
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">5</span><span class="sc-h">برومت متغيّرات البيئة</span><span class="sc-tag">🤖 Copilot Agent</span></div>
+        <div class="code rtl" style="font-size:11.5px;padding:10px 14px;line-height:1.6">أضف لـ render.yaml قسم <span class="s">envVars</span> فيه SECRET_KEY مع <span class="s">sync: false</span> (تُدخل قيمتها مرّة واحدة في dashboard). <strong>لا تضع قيماً سرّيّة في الملف.</strong></div>
+      </div>
+
+      <!-- خطوة 6 -->
+      <div class="step-card highlight">
+        <div class="sc-head"><span class="sc-n" style="background:var(--highlight)">6</span><span class="sc-h">ادفع · ثم التقط الرابط من Dashboard</span><span class="sc-tag" style="background:var(--highlight)">⌨️ Terminal + 🌐 Browser</span></div>
+        <div class="code" style="font-size:11.5px;padding:10px 14px;line-height:1.55"><span class="c"># 1. ادفع — Render يكتشف render.yaml ويبدأ البناء (3 دقائق)</span><br>git add . &amp;&amp; git commit -m <span class="s">"add render blueprint"</span> &amp;&amp; git push<br><span class="c"># 2. الرابط يظهر في 3 أماكن:</span><br><span class="c">#    أ) dashboard.render.com ← اختر الخدمة ← الرابط أعلى الصفحة</span><br><span class="c">#    ب) إيميل من Render فور انتهاء البناء</span><br><span class="c">#    ج) صيغة جاهزة: https://&lt;name-من-render.yaml&gt;.onrender.com</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== 11 · RENDER DASHBOARD WALKTHROUGH ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · جولة في Render Dashboard</div></div>
+  <div class="s-foot"><span>اليوم الرابع · بعد <code style="font-size:11px">git push</code> — كيف تتأكّد بعينَيك أنّ الموقع حيّ</span><span class="num">11 / 39</span></div>
+  <div class="s-body" style="padding:20px 38px 12px">
+    <div class="s-pre">📺 «دفعت الكود... وماذا بعد؟» · هذه الشريحة تأخذك بيدك داخل dashboard.render.com</div>
+    <h2 class="s-title" style="font-size:26px;margin-bottom:6px">5 شاشات سترَاها · <span class="acc">واحدة بعد الأخرى</span></h2>
+    <div class="s-divider" style="margin:4px 0 10px"></div>
+
+    <div class="steps" style="gap:6px">
+      <div class="step-row" style="padding:8px 14px"><div class="n" style="width:26px;height:26px;font-size:12px">1</div><div class="body"><h5 style="font-size:13.5px">افتح <code style="font-size:11.5px;background:#fdf9f3;padding:1px 6px;border-radius:4px">dashboard.render.com</code> في المتصفّح</h5><p style="font-size:12px"><strong>ما ستراه:</strong> صفحة بيضاء فيها قائمة خدماتك. لو هذه أوّل مرّة → ترى زرّاً أزرق «<strong>+ New</strong>» أعلى اليمين، وفي الوسط بطاقة باسم خدمتك (مثلاً <code>my-app</code>) ظهرت تلقائياً بعد رفع render.yaml.</p></div></div>
+
+      <div class="step-row" style="padding:8px 14px"><div class="n" style="width:26px;height:26px;font-size:12px">2</div><div class="body"><h5 style="font-size:13.5px">انقر على اسم خدمتك ← تفتح صفحة الخدمة</h5><p style="font-size:12px"><strong>ما ستراه أعلى الصفحة:</strong> الرابط الحيّ بهذا الشكل: <code style="font-size:11px;background:#0d1117;color:#a5d6ff;padding:2px 6px;border-radius:3px;direction:ltr">https://my-app.onrender.com</code> · بجانبه أيقونة نسخ 📋 — انقرها لتنسخه.</p></div></div>
+
+      <div class="step-row" style="padding:8px 14px;border:2px solid #16a34a;background:#f0fdf4"><div class="n" style="width:26px;height:26px;font-size:12px;background:#16a34a">3</div><div class="body"><h5 style="font-size:13.5px">⭐ أهمّ شيء: شارة الحالة (أعلى يسار اسم الخدمة)</h5><p style="font-size:12px"><strong>3 احتمالات:</strong> 🟡 <code style="font-size:11px">Building</code> = جارٍ التركيب (انتظر 2-3 د) · 🟢 <code style="font-size:11px">Live</code> = موقعك يعمل! · 🔴 <code style="font-size:11px">Failed</code> = فشل (انقر تبويب <strong>Logs</strong> لتقرأ الخطأ، ثم انسخه لـ Copilot ليصلحه).</p></div></div>
+
+      <div class="step-row" style="padding:8px 14px"><div class="n" style="width:26px;height:26px;font-size:12px">4</div><div class="body"><h5 style="font-size:13.5px">تبويب <strong>Logs</strong> (في الأعلى) ← لمشاهدة ما يحدث في الخادم</h5><p style="font-size:12px"><strong>ما ستراه:</strong> سطور سوداء تظهر أثناء البناء. ابحث عن <code style="font-size:11px;background:#0d1117;color:#7ee787;padding:1px 5px;border-radius:3px">Your service is live 🎉</code> — هذه إشارة النجاح. أيّ سطر بالأحمر = خطأ.</p></div></div>
+
+      <div class="step-row" style="padding:8px 14px;border-right:3px solid var(--gold)"><div class="n" style="width:26px;height:26px;font-size:12px;background:var(--gold)">5</div><div class="body"><h5 style="font-size:13.5px">✅ الاختبار الحقيقي: انقر الرابط من جوّالك</h5><p style="font-size:12px"><strong>ما يجب أن يحدث:</strong> صفحتك الرئيسية تفتح تماماً كما تفتح على <code style="font-size:11px">localhost:5000</code> — فقط <strong>على رابط حقيقي يفتح من أيّ جوّال في العالم</strong>. هذه لحظة «منتجك أصبح موجوداً».</p></div></div>
+    </div>
+
+    <div class="def-chip" style="margin-top:8px;padding:8px 14px;font-size:11.5px"><strong>⚠️ ملاحظة الباقة المجانية:</strong> إن لم يدخل أحد الموقع لـ 15 دقيقة → ينام. أوّل زائر بعدها يحتاج <strong>30-45 ثانية</strong> ليفتح (يستيقظ). طبيعي على Free Plan — لن يحدث على Pro.</div>
+  </div>
+</section>
+
+<!-- ============== 12 · VERIFICATION ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 1 · ما بعد النشر</div></div>
+  <div class="s-foot"><span>اليوم الرابع · تحقّق + توثيق + أوّل ردّ فعل بشري</span><span class="num">12 / 39</span></div>
+  <div class="s-body" style="padding:24px 44px 14px">
+    <div class="s-pre">📱 ظهر الرابط؟ إذاً البرومت التالي + 3 أفعال صغيرة</div>
+    <h2 class="s-title" style="font-size:30px;margin-bottom:6px">برومت <span class="acc">«ما بعد النشر»</span> · ثم تحرّك بنفسك</h2>
+    <div class="s-divider" style="margin:4px 0 12px"></div>
+
+    <!-- البرومت المساعد لما بعد الخطوة 6 -->
+    <div class="code rtl" style="font-size:12px;padding:12px 18px;line-height:1.7">
+      <span class="code-tag right">🤖 الصق في Copilot Agent / Antigravity فور ظهور الرابط الحيّ</span>
+      <div style="margin-top:14px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> · <span class="s">@project_memory.md</span> · <span class="s">@app.py</span><br>
+        ◆ الرابط الحيّ: <span class="a">[الصق رابط Render هنا]</span><br><br>
+        <span class="c"># المهمة — 4 أفعال متسلسلة</span><br>
+        <span class="a">1. اختبار آلي:</span> افحص كل routes في app.py بإرسال GET على الرابط الحيّ — أبلغني بأيّ <strong>404 / 500</strong> مع رقم السطر في app.py.<br>
+        <span class="a">2. وثّق في project_memory.md:</span> أضف قسماً جديداً <span class="s">## النشر</span> فيه: الرابط الحيّ · تاريخ الإطلاق · النسخة <span class="s">1.0.0</span> · المنصّة <span class="s">Render Free</span>.<br>
+        <span class="a">3. وثّق في ~/BRAIN.md:</span> أضف سطراً واحداً تحت <span class="s">## مشاريعي</span> بصيغة: <span class="s">[اسم المنتج] · [الرابط] · أُطلق [التاريخ]</span>.<br>
+        <span class="a">4. ادفع التحديثات:</span> <span class="s" style="direction:ltr;display:inline-block">git add . &amp;&amp; git commit -m "post-launch docs" &amp;&amp; git push</span><br><br>
+        <span class="c"># قيود</span><br>
+        ◆ لا تعدّل في app.py — فقط اقرأ واختبر.<br>
+        ◆ إن وجدت خطأً: اقترح إصلاحاً ولا تطبّقه قبل موافقتي.
+      </div>
+    </div>
+
+    <!-- 3 أفعال بشريّة بعد البرومت -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px">
+      <div class="card card-dark" style="padding:12px"><div class="card-num" style="color:var(--gold);font-size:18px">A</div><div class="card-title" style="font-size:14px">افتح من جوّالك</div><div class="card-text" style="font-size:12px">ليس من جهازك — لاحظ شعورك أمام منتجك «من الخارج».</div></div>
+      <div class="card card-dark" style="padding:12px"><div class="card-num" style="color:var(--gold);font-size:18px">B</div><div class="card-title" style="font-size:14px">أرسله لشخص واحد</div><div class="card-text" style="font-size:12px">واتساب: «جرّبه وقل لي رأيك في 30ث» — لا تشرح.</div></div>
+      <div class="card card-gold" style="padding:12px"><div class="card-num" style="color:#fff;font-size:18px">C</div><div class="card-title" style="font-size:14px">انتقل للجولة 2</div><div class="card-text" style="font-size:12px">الرابط جاهز · التوثيق محفوظ · حان وقت <strong>صفحة الهبوط</strong>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 10 · ROUND 2 COVER ============== -->
+<section class="slide round-cover">
+  <div class="num-big">2</div>
+  <div>
+    <div class="pre">الجولة الثانية</div>
+    <h2>صفحة الهبوط<br><span style="color:var(--gold)">— الواجهة التي تبيع</span></h2>
+    <p class="sub">الرابط وحده لا يكفي. الزائر الذي يفتحه لأوّل مرّة يحتاج صفحة تجيب في 5 ثوانٍ: <strong style="color:var(--gold)">ما هذا؟ لمن؟ ولماذا الآن؟</strong> — وإلّا يُغلق التبويب ويختفي إلى الأبد.</p>
+    <div class="meta"><span>⏱ 50 دقيقة</span><span>📄 5 أقسام</span><span>✨ landing.html</span></div>
+  </div>
+</section>
+
+<!-- ============== 11 · SHOCK — 5 SECOND TEST ============== -->
+<section class="slide shock">
+  <div class="shock-tag">⚡ اختبار الـ5 ثوانٍ</div>
+  <div class="shock-num">5<span style="font-size:60px">ث</span></div>
+  <div class="shock-label">هي كل ما لديك لتقول «هذا لي»</div>
+  <div class="shock-context">
+    أرِ صفحتك لشخص لـ <strong style="color:var(--gold)">5 ثوانٍ فقط</strong> ثم أغلقها. اسأله 3 أسئلة: ما المنتج؟ من جمهوره؟ ما الفعل المطلوب منك؟ — إن لم يجب على الثلاثة صحيحاً = <em>صفحتك تحتاج إعادة بناء</em>. هذا اختبار يستخدمه فريق Stripe قبل كل إطلاق.
+  </div>
+  <div class="shock-source">— Nielsen Norman Group · 5-Second Test Methodology</div>
+</section>
+
+<!-- ============== 12 · 5 LANDING SECTIONS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 2 · بنية الصفحة</div></div>
+  <div class="s-foot"><span>اليوم الرابع · هيكل صفحة هبوط تبيع</span><span class="num">15 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🏗️ 5 أقسام بترتيب مدروس — كلّ قسم يجيب على سؤال يتبع التالي</div>
+    <h2 class="s-title" style="font-size:32px">صفحة الهبوط في <span class="acc">5 أقسام</span></h2>
+    <div class="s-divider"></div>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:18px;flex:1;min-height:0">
+      <div class="wf">
+        <div class="wf-row hero"><span class="lbl">1 · HERO</span><span class="desc">جملة الحل + زرّ ذهبي «جرّب الآن»</span></div>
+        <div class="wf-row"><span class="lbl">2 · المشكلة</span><span class="desc">3 آلام يعرفها الزائر فوراً</span></div>
+        <div class="wf-row"><span class="lbl">3 · الحل</span><span class="desc">3 فوائد · أيقونة + سطر لكل فائدة</span></div>
+        <div class="wf-row"><span class="lbl">4 · الدليل</span><span class="desc">شهادة أو رقم أو لقطة شاشة</span></div>
+        <div class="wf-row"><span class="lbl">5 · CTA</span><span class="desc">دعوة أخيرة + الزرّ الذهبي مجدّداً</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card card-dark" style="padding:14px"><div class="card-title">🎯 سؤال كل قسم</div><div class="card-text" style="font-size:13px">1·ماذا؟ → 2·لماذا أهتم؟ → 3·ما الحل؟ → 4·هل غيري وثق؟ → 5·ماذا أفعل الآن؟</div></div>
+        <div class="card card-soft" style="padding:14px"><div class="card-title">⚡ القاعدة الذهبيّة</div><div class="card-text" style="font-size:13px">كل قسم بطول شاشة واحدة على الجوّال. التمرير سهل — التشتّت قاتل.</div></div>
+        <div class="card card-red" style="padding:14px"><div class="card-title">🚫 ممنوع في الإطلاق الأوّل</div><div class="card-text" style="font-size:13px">قسم «الفريق» · قسم «الأسعار التفصيلي» · فيديوهات طويلة · شعارات شركات وهمية.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 13 · PROMPT 7 — BUILD LANDING ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 2 · برومت 7</div></div>
+  <div class="s-foot"><span>اليوم الرابع · توليد صفحة الهبوط</span><span class="num">16 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🎨 برومت رقم 7 من 10 — صفحة هبوط بنفس هويّتك</div>
+    <h2 class="s-title" style="font-size:30px">برومت <span class="acc">«ابنِ صفحة الهبوط»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق · مع index.html + style.css مفتوحَين</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> — لتعرف من أنا (يدخل في قسم «من خلفه»).<br>
+        ◆ <span class="s">@project_memory.md</span> — لـ«جملة الحل» + شخصية العميل + I/P/O.<br>
+        ◆ <span class="s">@templates/index.html</span> + <span class="s">@static/style.css</span> — لتلتزم بنفس نظام الألوان والخطوط.<br><br>
+        <span class="c"># المهمة</span><br>
+        أنشئ ملف <span class="s">templates/landing.html</span> + قسم CSS جديد في style.css لصفحة هبوط من 5 أقسام بالترتيب:<br><br>
+        <span class="a">## 1. Hero (فوق الطيّة)</span><br>
+        ◆ عنوان رئيسي = <strong>جملة الحل من project_memory.md حرفياً</strong>.<br>
+        ◆ سطر فرعي يشرح لمن (شريحة العميل).<br>
+        ◆ زرّ ذهبي واحد (<span class="s">#C4956A</span>) نصّه «جرّب الآن مجاناً» يقود إلى <span class="s">/</span>.<br><br>
+        <span class="a">## 2. المشكلة (3 آلام)</span><br>
+        3 بطاقات أفقية · أيقونة + سطرَين لكل ألم · مستخرجة من «شخصيّة العميل».<br><br>
+        <span class="a">## 3. الحل (3 فوائد)</span><br>
+        3 بطاقات أفقية · أيقونة + سطرَين لكل فائدة · مرتبطة مباشرة بـ Output في I/P/O.<br><br>
+        <span class="a">## 4. الدليل الاجتماعي</span><br>
+        قسم بسيط: «بُنيت بواسطة [اسمي من BRAIN.md]» + جملتي تعريفيّة من 15 كلمة.<br>
+        ضع مكاناً (placeholder) لشهادة أوّل مستخدم — سأملؤه غداً.<br><br>
+        <span class="a">## 5. CTA نهائي</span><br>
+        سطر تحفيزي + نفس الزرّ الذهبي مكرّراً.<br><br>
+        <span class="c"># قواعد التصميم — لا تتجاوزها</span><br>
+        ◆ RTL كامل · خط Tajawal · خلفية <span class="s">#F7F4EF</span>.<br>
+        ◆ ألوان: <span class="s">#0F1B2D</span> (أساسي) · <span class="s">#C4956A</span> (ذهبي/CTA) · <span class="s">#8B1A1A</span> (تأكيدات).<br>
+        ◆ زرّ واحد فقط في كل شاشة — لا أزرار ثانوية.<br>
+        ◆ متجاوبة 100% (الجوّال أوّلاً).<br><br>
+        <span class="c"># مخرجات مطلوبة</span><br>
+        1. كود <span class="s">templates/landing.html</span> الكامل.<br>
+        2. CSS الجديد المُضاف لـ style.css (لا تكرّر القديم).<br>
+        3. سطر Route جديد في <span class="s">app.py</span>: <span class="s">@app.route('/about')</span> يعرض landing.html.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 14 · APPLY ROUND 2 ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 2 · التطبيق</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 10 دقائق تطبيق فوري</span><span class="num">17 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">⚡ نفّذ الآن — لا تنتظر نهاية اليوم</div>
+    <h2 class="s-title" style="font-size:32px">10 دقائق · 4 لمسات <span class="acc">شخصيّة</span></h2>
+    <div class="s-divider"></div>
+    <div class="grid-2" style="flex:1;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card card-dark"><div class="card-title">1. شغّل برومت 7</div><div class="card-text">انسخه · الصقه في Copilot Chat · تأكّد أنّ الملفّات الثلاثة مفتوحة في VS Code.</div></div>
+        <div class="card card-dark"><div class="card-title">2. اقرأ النتيجة بصوت مرتفع</div><div class="card-text">العنوان الرئيسي — هل ينطق طبيعياً؟ هل يفهمه شخص لا يعرفك؟ إن لا — عدّل بنفسك يدوياً.</div></div>
+        <div class="card card-dark"><div class="card-title">3. أضف اسمك ووجهك</div><div class="card-text">في قسم «من خلفه» — اسمك الكامل + سطر تعريفي + صورة (أو حرف اسمك في دائرة ذهبيّة). <strong>هذا ما يصنع الثقة.</strong></div></div>
+        <div class="card card-gold"><div class="card-title">4. ادفع التغيير لـ GitHub</div><div class="card-text" style="font-size:13.5px"><code style="background:rgba(0,0,0,.25);padding:2px 6px;border-radius:4px;direction:ltr;display:inline-block">git add . &amp;&amp; git commit -m "landing" &amp;&amp; git push</code> — Render سيُعيد النشر تلقائياً.</div></div>
+      </div>
+      <div class="exercise" style="margin-top:0">
+        <span class="lbl">🎯 اختبار الـ5 ثوانٍ — أنت أيضاً</span>
+        <div class="item">افتح صفحة الهبوط من جوّالك · أعطِها لمن بجوارك في القاعة 5 ثوانٍ فقط · أغلقها · اسأله الـ3 أسئلة.</div>
+        <div class="item">إن لم يفهم: <strong>المشكلة في العنوان الرئيسي</strong> — لا في التصميم. عدّل العنوان قبل أيّ شيء آخر.</div>
+        <div class="item">إن فهم: انتقل للجولة 3 — حان وقت <strong>تسجيل الدخول بـ Google</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 16 · ROUND 3 COVER · LOGIN + GOOGLE OAUTH ============== -->
+<section class="slide round-cover">
+  <div class="num-big">3</div>
+  <div>
+    <div class="pre">الجولة الثالثة · جديدة</div>
+    <h2>تسجيل الدخول بـ Google<br><span style="color:var(--gold)">— بوّابة منتجك للعالم</span></h2>
+    <p class="sub">صفحة الهبوط جذبت الزائر — لكن من هو؟ كيف نعرفه في زيارته القادمة؟ كيف نحفظ بياناته منفصلة عن غيره؟ <strong style="color:var(--gold)">تسجيل الدخول بحساب Google</strong> هو الإجابة الأبسط: نقرة واحدة · بدون كلمات سرّ · أمان عالميّ.</p>
+    <div class="meta"><span>⏱ 45 دقيقة</span><span>🔐 OAuth</span><span>🟦 Google</span></div>
+  </div>
+</section>
+
+<!-- ============== 17 · OAUTH EXPLAINED LIKE I'M 10 ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · ما هو OAuth؟</div></div>
+  <div class="s-foot"><span>اليوم الرابع · شرح OAuth بمثال البوّاب والفندق</span><span class="num">19 / 39</span></div>
+  <div class="s-body" style="padding:24px 44px 14px">
+    <div class="s-pre">🏨 تخيّل أنّك تدخل فندقاً — هكذا يعمل OAuth بالضبط</div>
+    <h2 class="s-title" style="font-size:30px;margin-bottom:6px">OAuth = <span class="acc">بوّاب الفندق</span> · ليس مفتاحك</h2>
+    <div class="s-divider" style="margin:4px 0 12px"></div>
+    <div class="grid-2" style="gap:18px">
+      <div class="card card-soft" style="padding:16px">
+        <div class="card-title" style="font-size:16px">📖 المثال المُبسَّط</div>
+        <div class="card-text" style="font-size:13.5px;line-height:1.7">
+          <strong style="color:var(--primary)">أنت</strong> = المستخدم.<br>
+          <strong style="color:var(--primary)">منتجك</strong> = فندق تريد دخوله.<br>
+          <strong style="color:var(--primary)">Google</strong> = جهة الأحوال المدنية.<br><br>
+          بدل أن تعطي الفندق هويّتك، البوّاب يتّصل بالأحوال المدنية ويقول: «هذا الشخص حقيقي — اسمه فلان». يدخل الفندق <strong>بدون أن يعرف رقم هويّتك</strong>.
+        </div>
+      </div>
+      <div class="card card-dark" style="padding:16px">
+        <div class="card-title" style="font-size:16px">🎯 لماذا نستخدمه (4 أسباب)</div>
+        <ul class="bullets" style="font-size:13px">
+          <li><strong style="color:var(--gold)">أمان:</strong> أنت لا تخزّن كلمات سرّ — Google يخزّنها بحماية بمليارات الدولارات.</li>
+          <li><strong style="color:var(--gold)">سهولة:</strong> المستخدم يدخل بنقرة واحدة — لا تسجيل ولا تحقّق إيميل.</li>
+          <li><strong style="color:var(--gold)">ثقة:</strong> رؤية شعار Google تطمئن المستخدم وترفع نسبة التسجيل 30-50%.</li>
+          <li><strong style="color:var(--gold)">مجاني:</strong> Google يعطي هذه الخدمة مجاناً للأبد.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="def-chip" style="margin-top:10px;padding:10px 14px;font-size:12.5px"><strong>📌 معلومة مهمّة:</strong> OAuth = <span style="direction:ltr;display:inline-block">Open Authorization</span>. اللفظ: «أو‑أوث». موجود منذ 2010 ويستخدمه كل موقع كبير (Spotify, Notion, Trello, Slack...).</div>
+  </div>
+</section>
+
+<!-- ============== 18 · OAUTH FLOW · 5 STEPS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · رحلة الدخول</div></div>
+  <div class="s-foot"><span>اليوم الرابع · ماذا يحدث وراء الكواليس عند نقر زر «دخول بـ Google»</span><span class="num">20 / 39</span></div>
+  <div class="s-body" style="padding:24px 40px 14px">
+    <div class="s-pre">🔄 5 خطوات تحدث في 3 ثوانٍ — تجري آلياً بين المستخدم وموقعك وGoogle</div>
+    <h2 class="s-title" style="font-size:30px;margin-bottom:6px">رحلة <span class="acc">«دخول بـ Google»</span> · مرسومة</h2>
+    <div class="s-divider" style="margin:4px 0 14px"></div>
+    <div class="flow" style="margin-top:8px">
+      <div class="node"><span class="ico">👤</span><div class="t">1. المستخدم</div><div class="s">ينقر «دخول بـ Google» في موقعك</div></div>
+      <span class="arr">←</span>
+      <div class="node dark"><span class="ico">🌐</span><div class="t">2. موقعك</div><div class="s">يحوّله لصفحة Google</div></div>
+      <span class="arr">←</span>
+      <div class="node"><span class="ico">🟦</span><div class="t">3. Google</div><div class="s">يطلب موافقته</div></div>
+      <span class="arr">←</span>
+      <div class="node dark"><span class="ico">🎟️</span><div class="t">4. تذكرة</div><div class="s">Google يعيده مع رمز سرّي</div></div>
+      <span class="arr">←</span>
+      <div class="node" style="border-color:#16a34a;background:#dcfce7"><span class="ico">✓</span><div class="t">5. داخل!</div><div class="s">موقعك يحفظ بريده + يدخله</div></div>
+    </div>
+    <div class="grid-3" style="gap:12px;margin-top:16px">
+      <div class="card card-soft" style="padding:14px"><div class="card-title" style="font-size:14px">📥 ما يصل لك من Google</div><div class="card-text" style="font-size:12.5px">البريد الإلكتروني · الاسم · صورة البروفايل. <strong>هذا فقط — لا شيء آخر.</strong></div></div>
+      <div class="card card-soft" style="padding:14px"><div class="card-title" style="font-size:14px">🚫 ما لا يصل لك أبداً</div><div class="card-text" style="font-size:12.5px">كلمة سر Google · رسائله · جهات اتصاله · أيّ شيء خاص.</div></div>
+      <div class="card card-gold" style="padding:14px"><div class="card-title" style="font-size:14px">💾 ما تحفظه في قاعدة بياناتك</div><div class="card-text" style="font-size:12.5px">جدول <code style="background:rgba(0,0,0,.2);padding:1px 5px;border-radius:3px;font-size:11px">users</code>: id · email · name · created_at.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 19 · GOOGLE CONSOLE — 6 BABY STEPS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · إعداد Google (مرّة واحدة فقط)</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 6 خطوات يدوية في Google Cloud Console — مفصّلة جداً</span><span class="num">21 / 39</span></div>
+  <div class="s-body" style="padding:22px 40px 14px">
+    <div class="s-pre">👶 الخطوات اليدويّة الوحيدة — افعلها مرّة في حياتك</div>
+    <h2 class="s-title" style="font-size:28px;margin-bottom:6px">6 خطوات في <span class="acc">Google Cloud Console</span></h2>
+    <div class="s-divider" style="margin:4px 0 10px"></div>
+    <div class="steps" style="gap:7px">
+      <div class="step-row" style="padding:9px 14px"><div class="n" style="width:28px;height:28px;font-size:13px">1</div><div class="body"><h5 style="font-size:14px">افتح <code style="font-size:12px;background:#fdf9f3;padding:1px 6px;border-radius:4px">console.cloud.google.com</code></h5><p style="font-size:12.5px">سجّل دخول بحساب Google. لو ظهرت رسالة «اقبل الشروط» → اقبل وتابع. أوّل مرّة فقط.</p></div></div>
+      <div class="step-row" style="padding:9px 14px"><div class="n" style="width:28px;height:28px;font-size:13px">2</div><div class="body"><h5 style="font-size:14px">أعلى الصفحة: «Select a project» ← <strong>NEW PROJECT</strong></h5><p style="font-size:12.5px">اسم المشروع: نفس اسم منتجك (مثلاً <code>my-app</code>). اضغط <strong>Create</strong>. انتظر 10ث. اختره من القائمة.</p></div></div>
+      <div class="step-row" style="padding:9px 14px"><div class="n" style="width:28px;height:28px;font-size:13px">3</div><div class="body"><h5 style="font-size:14px">القائمة الجانبية ☰ ← <strong>APIs &amp; Services</strong> ← <strong>OAuth consent screen</strong></h5><p style="font-size:12.5px">اختر <strong>External</strong> ← Create. املأ: اسم التطبيق · بريدك · شعارك (اختياري). احفظ ثم Continue حتى النهاية.</p></div></div>
+      <div class="step-row" style="padding:9px 14px"><div class="n" style="width:28px;height:28px;font-size:13px">4</div><div class="body"><h5 style="font-size:14px">القائمة ☰ ← <strong>Credentials</strong> ← <strong>+ CREATE CREDENTIALS</strong> ← <strong>OAuth client ID</strong></h5><p style="font-size:12.5px">Application type = <strong>Web application</strong>. اسم: «my-app web».</p></div></div>
+      <div class="step-row" style="padding:9px 14px;border:2px solid var(--gold);background:#fdf9f3"><div class="n" style="width:28px;height:28px;font-size:13px;background:var(--highlight)">5</div><div class="body"><h5 style="font-size:14px">⚠️ مهمّ جداً · Authorized redirect URIs</h5><p style="font-size:12.5px">أضف <strong>سطرَين</strong> بالضبط (انسخ-الصق):<br><code style="background:#0d1117;color:#a5d6ff;padding:1px 6px;border-radius:3px;font-size:11px;direction:ltr">http://localhost:5000/auth/callback</code><br><code style="background:#0d1117;color:#a5d6ff;padding:1px 6px;border-radius:3px;font-size:11px;direction:ltr">https://my-app.onrender.com/auth/callback</code> (استبدل my-app باسم خدمتك)</p></div></div>
+      <div class="step-row" style="padding:9px 14px"><div class="n" style="width:28px;height:28px;font-size:13px">6</div><div class="body"><h5 style="font-size:14px">اضغط <strong>CREATE</strong> ← انسخ <strong>Client ID</strong> + <strong>Client Secret</strong></h5><p style="font-size:12.5px">الصقهما مؤقّتاً في ملف نصّي على جهازك. <strong>لا تشاركهما مع أحد · لا ترفعهما لـ GitHub.</strong></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 20 · PROMPT 7B — BUILD LOGIN ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · برومت تسجيل الدخول</div></div>
+  <div class="s-foot"><span>اليوم الرابع · برومت يضيف Google Login لتطبيق Flask تلقائياً</span><span class="num">22 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🔐 برومت إضافي — يضيف تسجيل الدخول كاملاً بضغطة واحدة</div>
+    <h2 class="s-title" style="font-size:28px">برومت <span class="acc">«أضف تسجيل دخول بـ Google»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق في Copilot Agent · تأكّد أن app.py مفتوح</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> · <span class="s">@project_memory.md</span> · <span class="s">@app.py</span> · <span class="s">@requirements.txt</span><br><br>
+        <span class="c"># المهمة</span><br>
+        أضف نظام تسجيل دخول بـ Google OAuth لتطبيق Flask الحالي — <strong>دون كسر أيّ Route قائم</strong>:<br><br>
+        <span class="a">## 1. تحديث requirements.txt</span><br>
+        أضف: <span class="s">authlib</span> · <span class="s">python-dotenv</span> (إن لم يكن موجوداً).<br><br>
+        <span class="a">## 2. تعديلات app.py</span><br>
+        ◆ استورد: <span class="s">from authlib.integrations.flask_client import OAuth</span> + <span class="s">session</span> من flask.<br>
+        ◆ اقرأ من البيئة: <span class="s">GOOGLE_CLIENT_ID</span> · <span class="s">GOOGLE_CLIENT_SECRET</span> · <span class="s">SECRET_KEY</span>.<br>
+        ◆ سجّل عميل Google عبر <span class="s">oauth.register('google', ...)</span> مع <span class="s">server_metadata_url='https://accounts.google.com/.well-known/openid-configuration'</span> + <span class="s">client_kwargs={'scope':'openid email profile'}</span>.<br>
+        ◆ أضف 3 routes:<br>
+        &nbsp;&nbsp;— <span class="s">/login</span> ← يستدعي <span class="s">google.authorize_redirect(url_for('callback', _external=True))</span>.<br>
+        &nbsp;&nbsp;— <span class="s">/auth/callback</span> ← يستلم التوكن، يجلب <span class="s">userinfo</span>، يحفظ في session: email · name · picture.<br>
+        &nbsp;&nbsp;— <span class="s">/logout</span> ← <span class="s">session.clear()</span> ثم redirect للرئيسية.<br><br>
+        <span class="a">## 3. تحديث قاعدة البيانات + نظام الصلاحيات (Roles)</span><br>
+        أضف جدول <span class="s">users</span> في data.db بهذه الأعمدة بالضبط:<br>
+        ◆ <span class="s">id</span> (INTEGER PRIMARY KEY) · <span class="s">email</span> (TEXT UNIQUE) · <span class="s">name</span> (TEXT) · <span class="s">picture_url</span> (TEXT) · <span class="s">role</span> (TEXT DEFAULT 'user') · <span class="s">created_at</span> (TIMESTAMP DEFAULT CURRENT_TIMESTAMP).<br>
+        ◆ عند callback: insert إن جديد، update الـname/picture إن موجود.<br>
+        ◆ <strong>منطق الأدمن التلقائي:</strong> اقرأ من البيئة <span class="s">ADMIN_EMAILS</span> (قائمة بريد مفصولة بفواصل). عند insert: إن كان البريد ضمنها → role='admin' · غير ذلك → role='user'.<br>
+        ◆ خزّن في session بعد callback: <span class="s">user = {id, email, name, picture, role}</span>.<br><br>
+        <span class="a">## 4. حماية routes خاصّة (نوعان)</span><br>
+        ◆ <span class="s">@login_required</span> ← يعيد التوجيه لـ <span class="s">/login</span> إن لم يوجد <span class="s">user</span> في session.<br>
+        ◆ <span class="s">@admin_required</span> ← يتحقّق من <span class="s">session['user']['role'] == 'admin'</span> · إن لا → يعرض صفحة 403 «هذه الصفحة للمشرف فقط».<br>
+        ◆ طبّق <span class="s">@login_required</span> على routes الميّزات الرئيسيّة · و<span class="s">@admin_required</span> على route جديد <span class="s">/admin</span> يعرض جدول كل المستخدمين.<br><br>
+        <span class="a">## 5. تحديث القوالب</span><br>
+        ◆ في <span class="s">templates/base.html</span> (أو index): زرّ ذهبيّ «دخول بـ Google» (مع شعار Google رسمي SVG) إن لم يوجد user · أو صورة + اسم + «خروج» إن وُجد. <strong>إن كان role='admin' → أظهر بجانب اسمه شارة ذهبيّة «👑 مشرف» + رابط «لوحة التحكم» يقود لـ /admin.</strong><br>
+        ◆ في landing.html: استبدل CTA «جرّب الآن» بـ «دخول بـ Google لتجرّب».<br>
+        ◆ أنشئ <span class="s">templates/admin.html</span> بسيط: جدول كل المستخدمين (الاسم · البريد · الدور · تاريخ التسجيل).<br><br>
+        <span class="a">## 6. ملف .env (لا ترفعه لـ GitHub)</span><br>
+        أنشئ <span class="s">.env</span> بأربع مفاتيح فارغة: GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET · SECRET_KEY · <span class="s">ADMIN_EMAILS</span> (مثال: <span class="s">your@email.com,partner@email.com</span>) · حدّث <span class="s">.env.example</span> بنفس البنية.<br><br>
+        <span class="c"># بعد الإنجاز — أبلغني بالتالي</span><br>
+        1. قائمة الملفّات المعدّلة + قائمة المتغيّرات الجديدة.<br>
+        2. تذكير بإضافة الأربعة في Render dashboard ← Environment.<br>
+        3. تذكير بتشغيل <span class="s">pip install -r requirements.txt</span> محلّياً قبل الاختبار.<br>
+        4. <strong>تذكير صريح:</strong> ضع بريدك في ADMIN_EMAILS قبل أوّل تسجيل دخول — وإلّا ستدخل كمستخدم عادي ولن تستطيع رؤية /admin.<br><br>
+        <span class="c"># ممنوعات</span><br>
+        ◆ لا تضع Client ID أو Secret داخل الكود — فقط من os.environ.<br>
+        ◆ لا تستخدم مكتبة قديمة مثل flask-oauthlib — استخدم authlib حصراً (المعتمد حالياً).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 21 · APPLY OAUTH + DEPLOY ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · التطبيق + النشر</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 5 خطوات تشغّل تسجيل الدخول محلّياً ثم على Render</span><span class="num">23 / 39</span></div>
+  <div class="s-body" style="padding:22px 40px 14px">
+    <div class="s-pre">⚡ بعد تشغيل البرومت أعلاه · هذه الخطوات الخمس الباقية</div>
+    <h2 class="s-title" style="font-size:28px">5 أوامر · <span class="acc">واختبار حقيقي</span></h2>
+    <div class="s-divider" style="margin:4px 0 10px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:9px;flex:1;min-height:0">
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">1</span><span class="sc-h">املأ ملف .env المحلّي</span><span class="sc-tag manual">👤 يدوي · 30ث</span></div>
+        <div class="code" style="font-size:11px;padding:9px 14px;line-height:1.55;direction:ltr;text-align:left">GOOGLE_CLIENT_ID=<span class="s">انسخ من Google Console</span><br>GOOGLE_CLIENT_SECRET=<span class="s">انسخ من Google Console</span><br>SECRET_KEY=<span class="s">أيّ نصّ عشوائي طويل</span><br>ADMIN_EMAILS=<span class="s">your@gmail.com</span></div>
+      </div>
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">2</span><span class="sc-h">ثبّت المكتبات الجديدة</span><span class="sc-tag">⌨️ Terminal</span></div>
+        <div class="code" style="font-size:11.5px;padding:10px 14px;line-height:1.55">pip install -r requirements.txt</div>
+      </div>
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">3</span><span class="sc-h">اختبر محلّياً</span><span class="sc-tag">⌨️ Terminal</span></div>
+        <div class="code" style="font-size:11.5px;padding:10px 14px;line-height:1.55"><span class="c"># شغّل التطبيق</span><br>python app.py<br><span class="c"># افتح localhost:5000 ← اضغط «دخول بـ Google» ← اختر حسابك</span></div>
+      </div>
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">4</span><span class="sc-h">أضف المتغيّرات في Render</span><span class="sc-tag manual">👤 يدوي · 1د</span></div>
+        <div class="code rtl" style="font-size:11px;padding:9px 14px;line-height:1.6">dashboard.render.com ← اختر الخدمة ← <strong>Environment</strong> ← Add Environment Variable. أضف <strong>الأربعة</strong>: <span class="s">GOOGLE_CLIENT_ID</span> · <span class="s">GOOGLE_CLIENT_SECRET</span> · <span class="s">SECRET_KEY</span> · <span class="s">ADMIN_EMAILS</span> (بريدك). <strong style="color:var(--highlight)">لا تنسى ADMIN_EMAILS وإلّا لن تدخل كأدمن.</strong></div>
+      </div>
+      <div class="step-card">
+        <div class="sc-head"><span class="sc-n">5</span><span class="sc-h">ادفع · انتظر إعادة النشر · جرّب على الرابط الحيّ</span><span class="sc-tag">⌨️ Terminal</span></div>
+        <div class="code" style="font-size:11.5px;padding:10px 14px;line-height:1.55">git add . &amp;&amp; git commit -m <span class="s">"add Google login"</span> &amp;&amp; git push</div>
+      </div>
+      <div class="step-card highlight">
+        <div class="sc-head"><span class="sc-n" style="background:#16a34a">✓</span><span class="sc-h">وثّق في الذاكرة</span><span class="sc-tag" style="background:#16a34a">🤖 Copilot</span></div>
+        <div class="code rtl" style="font-size:11px;padding:9px 14px;line-height:1.6">برومت قصير: «أضف في <span class="s">project_memory.md</span> تحت <span class="s">## المصادقة</span>: نوع=Google OAuth · المكتبة=authlib · جدول users جاهز · تاريخ التفعيل اليوم.»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 24 · ADMIN VS USER · ROLES ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 3 · من هو الأدمن؟</div></div>
+  <div class="s-foot"><span>اليوم الرابع · كيف يميّز التطبيق بين «صاحب المنتج» و «المستخدم العادي»</span><span class="num">24 / 39</span></div>
+  <div class="s-body" style="padding:20px 38px 12px">
+    <div class="s-pre">👑 «أنا صاحب المنتج — كيف يعرفني التطبيق دون أن يخلطني بأيّ مستخدم؟»</div>
+    <h2 class="s-title" style="font-size:26px;margin-bottom:6px">الفرق بين <span class="acc">Admin</span> و <span class="acc">User</span> · بسطر واحد في قاعدة البيانات</h2>
+    <div class="s-divider" style="margin:4px 0 12px"></div>
+
+    <div class="grid-2" style="gap:14px">
+      <!-- البطاقة اليمنى: المفهوم -->
+      <div class="card card-soft" style="padding:14px">
+        <div class="card-title" style="font-size:15px">📖 الفكرة بكلمة جدّتك</div>
+        <div class="card-text" style="font-size:13px;line-height:1.7">
+          جدول <strong>users</strong> فيه عمود اسمه <strong>role</strong> (الدور). قيمته إمّا:<br>
+          ◆ <span style="color:var(--gold);font-weight:900">'admin'</span> = صاحب المنتج (أنت).<br>
+          ◆ <span style="color:var(--accent);font-weight:900">'user'</span> = مستخدم عادي (الافتراضي).<br><br>
+          <strong style="color:var(--primary)">من يقرّر؟</strong> ملف <code style="background:rgba(0,0,0,.1);padding:1px 5px;border-radius:3px;font-size:12px">.env</code> فيه متغيّر <code style="background:rgba(0,0,0,.1);padding:1px 5px;border-radius:3px;font-size:12px;direction:ltr">ADMIN_EMAILS</code> = بريدك.<br>
+          عند تسجيل أوّل دخول: التطبيق يقارن بريدك بهذه القائمة → إن مطابق = أدمن · غير ذلك = مستخدم.
+        </div>
+      </div>
+
+      <!-- البطاقة اليسرى: مقارنة -->
+      <div class="card" style="padding:0;border-top:4px solid var(--gold);overflow:hidden">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr style="background:var(--primary);color:#fff"><th style="padding:8px 10px;text-align:right">ماذا يستطيع؟</th><th style="padding:8px 10px;text-align:center;color:var(--gold)">👑 Admin</th><th style="padding:8px 10px;text-align:center;color:#93c5fd">👤 User</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px">يستخدم الميّزات الأساسيّة</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td></tr>
+            <tr style="border-bottom:1px solid #eee;background:#fafafa"><td style="padding:7px 10px">يرى بياناته الخاصّة فقط</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td></tr>
+            <tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px">يفتح <code style="font-size:11px">/admin</code> لرؤية كل المستخدمين</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td><td style="text-align:center;color:#dc2626;font-weight:900">✗ 403</td></tr>
+            <tr style="border-bottom:1px solid #eee;background:#fafafa"><td style="padding:7px 10px">يحذف مستخدماً أو يعدّل دوره</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td><td style="text-align:center;color:#dc2626;font-weight:900">✗</td></tr>
+            <tr><td style="padding:7px 10px">يرى إحصائيات النظام كلّها</td><td style="text-align:center;color:#16a34a;font-weight:900">✓</td><td style="text-align:center;color:#dc2626;font-weight:900">✗</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- مقتطف الكود + التحذير -->
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px">
+      <div class="code" style="font-size:11px;padding:10px 14px;line-height:1.55;direction:ltr;text-align:left;margin:0">
+<span class="c"># app.py — decorator صغير يُغني عن آلاف الأسطر</span><br>
+<span class="s">def</span> admin_required(f):<br>
+&nbsp;&nbsp;@wraps(f)<br>
+&nbsp;&nbsp;<span class="s">def</span> wrapper(*args, **kwargs):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user = session.get(<span class="s">'user'</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">if not</span> user <span class="s">or</span> user[<span class="s">'role'</span>] != <span class="s">'admin'</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">return</span> <span class="s">"403 — للمشرف فقط"</span>, 403<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">return</span> f(*args, **kwargs)<br>
+&nbsp;&nbsp;<span class="s">return</span> wrapper<br><br>
+<span class="c"># استخدامه</span><br>
+@app.route(<span class="s">'/admin'</span>)<br>
+@<span class="s">admin_required</span><br>
+<span class="s">def</span> admin_panel(): ...
+      </div>
+      <div class="def-chip" style="margin:0;padding:12px 14px;font-size:11.5px;line-height:1.7"><strong>⚠️ خطأ شائع:</strong> نسيان وضع بريدك في <code style="font-size:11px;direction:ltr;display:inline-block">ADMIN_EMAILS</code> قبل أوّل تسجيل دخول → ستُسجَّل كمستخدم عادي.<br><br><strong>الحلّ السريع:</strong> افتح <code style="font-size:11px">data.db</code> بأداة DB Browser واغيّر يدوياً <code style="font-size:11px">role</code> من <code style="font-size:11px">user</code> إلى <code style="font-size:11px">admin</code> لصفّك. أو اطلب من Copilot برومت <code style="font-size:11px;direction:ltr;display:inline-block">«اجعل بريد X أدمن»</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 25 · ROUND 4 COVER · PRICING ============== -->
+<section class="slide round-cover">
+  <div class="num-big">4</div>
+  <div>
+    <div class="pre">الجولة الرابعة</div>
+    <h2>التسعير<br><span style="color:var(--gold)">— رقم نفسي قبل أن يكون رياضياً</span></h2>
+    <p class="sub">السعر صفر = «لا قيمة». السعر منخفض جداً = «هاوٍ». السعر مرتفع جداً = «لست لي». في هذه الجولة نتعلّم كيف نختار <strong style="color:var(--gold)">الرقم الذي يدفعه الناس</strong> — لا الرقم الذي يغطّي تكاليفنا.</p>
+    <div class="meta"><span>⏱ 35 دقيقة</span><span>💰 3 خطط</span><span>📄 pricing.md</span></div>
+  </div>
+</section>
+
+<!-- ============== 16 · 3 PRICING SCHOOLS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 4 · 3 مدارس تسعير</div></div>
+  <div class="s-foot"><span>اليوم الرابع · كيف تفكّر في السعر؟</span><span class="num">26 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">💡 لا يوجد سعر «صحيح» — يوجد سعر «يدفعه الناس»</div>
+    <h2 class="s-title">3 مدارس · واحدة فقط <span class="acc">صحيحة</span> لمنتج رقمي</h2>
+    <div class="s-divider"></div>
+    <div class="grid-3" style="flex:1;gap:14px">
+      <div class="card card-red" style="padding:18px">
+        <div class="card-title" style="font-size:18px">❌ تكلفة + ربح</div>
+        <div class="card-text">«أنفقت X — أضيف 30%». <strong>خطأ قاتل لمنتج رقمي</strong>: تكلفتك للنسخة الواحدة = صفر تقريباً. هذه المعادلة للسلع الماديّة فقط.</div>
+      </div>
+      <div class="card card-soft" style="padding:18px">
+        <div class="card-title" style="font-size:18px">⚠️ مقارنة بالمنافس</div>
+        <div class="card-text">«المنافس بـ $20 — أنا بـ $15». <strong>منزلق خطر</strong>: تتنافس على السعر بدل القيمة. تنتهي بحرب أسعار يخسر فيها الجميع.</div>
+      </div>
+      <div class="card card-gold" style="padding:18px">
+        <div class="card-title" style="font-size:18px">✓ القيمة المُدركة</div>
+        <div class="card-text">«كم يكلّفه الحلّ الحالي وقتاً ومالاً؟» السعر = <strong>10-30% ممّا يوفّره منتجك</strong>. لو يوفّر ساعتين/أسبوع لمحاسب ($50/س) = $400/شهر — اشحن $40.</div>
+      </div>
+    </div>
+    <div class="key" style="margin-top:14px;padding:14px 22px"><div class="key-ico" style="font-size:36px">🎯</div><div><h3 style="font-size:17px;margin:0 0 3px">السؤال الذي يحدّد السعر</h3><p style="font-size:14px;margin:0">في كل مقابلة عميل (أمس) — كنتَ تسأل: «<strong>كم يكلّفك الحلّ الحالي؟</strong>». اجمع الإجابات الآن. متوسّطها × 0.15 = نقطة بدايتك المنطقيّة.</p></div></div>
+  </div>
+</section>
+
+<!-- ============== 17 · 3-TIER PRICING ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 4 · حيلة الخطّة الثلاثيّة</div></div>
+  <div class="s-foot"><span>اليوم الرابع · لماذا الوسط دائماً يُختار</span><span class="num">27 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🎲 خدعة نفسية شرعيّة — تُستخدم منذ 1985 في كل المنتجات الرقمية</div>
+    <h2 class="s-title" style="font-size:32px">الخطّة الثلاثيّة · <span class="acc">الوسط هو البطل</span></h2>
+    <div class="s-divider"></div>
+    <div class="plans">
+      <div class="plan">
+        <h4>أساسي</h4>
+        <div class="price">$5<small> / شهر</small></div>
+        <ul>
+          <li>الميزة الأساسية فقط</li>
+          <li>50 استخدام شهرياً</li>
+          <li>دعم بالبريد</li>
+          <li>—</li>
+          <li>—</li>
+        </ul>
+      </div>
+      <div class="plan featured">
+        <span class="badge">★ الأكثر اختياراً</span>
+        <h4>احترافي</h4>
+        <div class="price">$19<small> / شهر</small></div>
+        <ul>
+          <li>كل ميزات الأساسي</li>
+          <li>استخدام غير محدود</li>
+          <li>تصدير النتائج</li>
+          <li>دعم خلال 24 ساعة</li>
+          <li>تحديثات مبكّرة</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h4>مؤسّسي</h4>
+        <div class="price">$49<small> / شهر</small></div>
+        <ul>
+          <li>كل ميزات الاحترافي</li>
+          <li>5 مستخدمين</li>
+          <li>تخصيص كامل</li>
+          <li>دعم مباشر بالواتساب</li>
+          <li>اجتماع شهري</li>
+        </ul>
+      </div>
+    </div>
+    <div class="key" style="margin-top:14px;padding:12px 20px"><div class="key-ico" style="font-size:32px">⚖️</div><div><h3 style="font-size:16px;margin:0 0 3px">قاعدتان يجب احترامهما</h3><p style="font-size:13.5px;margin:0">(1) <strong>الوسط = 3-4× الأوّل</strong> ليبدو الأوّل ضعيفاً. (2) <strong>الأخير = 2.5× الوسط على الأقلّ</strong> ليبدو الوسط صفقة. هذا ما يجعل الوسط يُختار في 60-70% من الحالات.</p></div></div>
+  </div>
+</section>
+
+<!-- ============== 18 · PROMPT 8 — PRICING ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 4 · برومت 8</div></div>
+  <div class="s-foot"><span>اليوم الرابع · توليد خطط التسعير</span><span class="num">28 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">💰 برومت رقم 8 من 10 — 3 خطط تسعير ذكيّة لمنتجك</div>
+    <h2 class="s-title" style="font-size:30px">برومت <span class="acc">«اقترح 3 خطط تسعير لمنتجي»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق · مع project_memory.md + ملاحظات أمس مفتوحة</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> — لتعرف ثقافة عملائي السعريّة.<br>
+        ◆ <span class="s">@project_memory.md</span> — للمنتج وشريحة العميل ونموذج الإيرادات المختار.<br><br>
+        <span class="c"># بيانات إضافيّة (املأها قبل التشغيل)</span><br>
+        ◆ <span class="a">متوسّط التكلفة الحاليّة للحلّ البديل:</span> [اكتب الرقم — مثلاً: 200 ريال/شهر].<br>
+        ◆ <span class="a">الفائدة الرئيسيّة بالأرقام:</span> [مثلاً: يوفّر 5 ساعات أسبوعياً].<br>
+        ◆ <span class="a">العملة المفضّلة:</span> [SAR / USD / AED].<br><br>
+        <span class="c"># المهمة</span><br>
+        صمّم 3 خطط تسعير وفق <strong>قاعدة الخطّة الثلاثيّة</strong>:<br><br>
+        <span class="a">## شرط رياضي</span><br>
+        ◆ الخطّة الوسطى = 3-4× الخطّة الأولى.<br>
+        ◆ الخطّة الأخيرة = 2.5× الوسطى على الأقلّ.<br>
+        ◆ الخطّة الوسطى مُسعّرة بـ 10-20% من القيمة المُوفَّرة.<br><br>
+        <span class="a">## لكل خطّة</span><br>
+        1. اسم جذّاب بالعربية (لا English).<br>
+        2. السعر شهرياً + سنوياً (خصم 20% للسنوي).<br>
+        3. <strong>3-5 ميّزات</strong> فقط — مرتّبة من الأهمّ للأقلّ.<br>
+        4. وصف العميل المثالي لها بسطر واحد.<br><br>
+        <span class="a">## إضافات إجباريّة</span><br>
+        ◆ ضع نجمة «★ الأكثر اختياراً» على الوسطى.<br>
+        ◆ أضف خيار <strong>تجربة مجانيّة 7 أيام</strong> بدون بطاقة ائتمان.<br>
+        ◆ أنشئ ملف <span class="s">pricing.md</span> منظّماً يحفظ كل التفاصيل.<br><br>
+        <span class="c"># ممنوعات</span><br>
+        ◆ لا تخترع ميّزات لم نتّفق عليها في project_memory.md.<br>
+        ◆ لا تكتب «اتّصل بنا للسعر» — كل سعر ظاهر.<br>
+        ◆ لا تستخدم خصومات «-50% لفترة محدودة» — هذا يقتل المصداقيّة في الإطلاق الأوّل.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 19 · ROUND 4 COVER ============== -->
+<section class="slide round-cover">
+  <div class="num-big">5</div>
+  <div>
+    <div class="pre">الجولة الخامسة · ★ الأهمّ في يومك</div>
+    <h2>أوّل 10 عملاء<br><span style="color:var(--gold)">— Do things that don't scale</span></h2>
+    <p class="sub">لا إعلانات. لا Product Hunt. لا حملات. أوّل 10 عملاء يأتون من <strong style="color:var(--gold)">10 رسائل واتساب شخصيّة</strong> ترسلها بنفسك. هذه قاعدة Paul Graham التي بنت Airbnb و Stripe و DoorDash.</p>
+    <div class="meta"><span>⏱ 60 دقيقة</span><span>💌 10 رسائل</span><span>👥 10 أشخاص حقيقيين</span></div>
+  </div>
+</section>
+
+<!-- ============== 20 · SHOCK — PRODUCT HUNT = SUICIDE ============== -->
+<section class="slide shock">
+  <div class="shock-tag">⚡ صدمة الإطلاق الكبير</div>
+  <div class="shock-num">90%</div>
+  <div class="shock-label">من الشركات الناجحة بدأت بـ &lt;100 مستخدم<br>جاؤوا كلّهم من شبكة المؤسس الشخصيّة</div>
+  <div class="shock-context">
+    Brian Chesky (Airbnb) صوّر بيوت المضيفين بنفسه في نيويورك. Patrick Collison (Stripe) ثبّت الكود يدوياً على خوادم أوّل العملاء. <strong style="color:var(--gold)">«الإطلاق الكبير» في يومك الأوّل = انتحار</strong> — لا تملك بنية لتلقّي 1000 مستخدم، ولن تتعلّم شيئاً منهم. ابدأ بـ10 — تعرفهم باسمهم.
+  </div>
+  <div class="shock-source">— Paul Graham · "Do Things That Don't Scale" · paulgraham.com/ds.html</div>
+</section>
+
+<!-- ============== 21 · 5 CHANNELS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 5 · 5 قنوات للرائد العربي</div></div>
+  <div class="s-foot"><span>اليوم الرابع · أين يجلس عملاؤك الأوائل؟</span><span class="num">31 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">📍 5 قنوات مرتّبة بالأولويّة — ابدأ من الأولى ولا تقفز</div>
+    <h2 class="s-title" style="font-size:32px">من أين يأتي <span class="acc">أوّل 10</span>؟</h2>
+    <div class="s-divider"></div>
+    <div class="ch-table">
+      <div class="ch-row head">
+        <div class="rank">#</div>
+        <div class="name">القناة</div>
+        <div>الجهد</div>
+        <div>سرعة الردّ</div>
+        <div>جودة العميل</div>
+      </div>
+      <div class="ch-row">
+        <div class="rank">1</div>
+        <div class="name">واتساب شخصي · 20 من شبكتك</div>
+        <div><span class="meter"><span style="width:30%"></span></span> منخفض</div>
+        <div><span class="meter"><span style="width:90%"></span></span> فوريّة</div>
+        <div><span class="meter"><span style="width:95%"></span></span> ممتازة</div>
+      </div>
+      <div class="ch-row">
+        <div class="rank">2</div>
+        <div class="name">مجموعات واتساب/تيليغرام متخصّصة</div>
+        <div><span class="meter"><span style="width:50%"></span></span> متوسّط</div>
+        <div><span class="meter"><span style="width:70%"></span></span> ساعات</div>
+        <div><span class="meter"><span style="width:80%"></span></span> جيّدة جداً</div>
+      </div>
+      <div class="ch-row">
+        <div class="rank">3</div>
+        <div class="name">LinkedIn DMs مخصّصة</div>
+        <div><span class="meter"><span style="width:60%"></span></span> متوسّط+</div>
+        <div><span class="meter"><span style="width:50%"></span></span> 1-3 أيام</div>
+        <div><span class="meter"><span style="width:75%"></span></span> جيّدة (B2B)</div>
+      </div>
+      <div class="ch-row">
+        <div class="rank">4</div>
+        <div class="name">X/تويتر · تعليقات على منشورات الجمهور</div>
+        <div><span class="meter"><span style="width:70%"></span></span> مرتفع</div>
+        <div><span class="meter"><span style="width:40%"></span></span> أيام</div>
+        <div><span class="meter"><span style="width:55%"></span></span> متوسّطة</div>
+      </div>
+      <div class="ch-row">
+        <div class="rank">5</div>
+        <div class="name">Reddit / Discord العربيّة</div>
+        <div><span class="meter"><span style="width:80%"></span></span> مرتفع</div>
+        <div><span class="meter"><span style="width:30%"></span></span> أسابيع</div>
+        <div><span class="meter"><span style="width:45%"></span></span> متفاوتة</div>
+      </div>
+    </div>
+    <div class="key" style="margin-top:12px;padding:12px 20px"><div class="key-ico" style="font-size:30px">🎯</div><div><h3 style="font-size:16px;margin:0 0 3px">القاعدة</h3><p style="font-size:13.5px;margin:0">ابدأ بالقناة 1 فقط اليوم. لا تنتقل للقناة 2 قبل أن تستنفد قائمة الـ20 شخصاً من شبكتك. <strong>الترتيب هو الإستراتيجيّة.</strong></p></div></div>
+  </div>
+</section>
+
+<!-- ============== 22 · SOFT LAUNCH MESSAGE TEMPLATE ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 5 · قالب رسالة الإطلاق</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 4 جمل لا أكثر</span><span class="num">32 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">💌 قالب الإطلاق الناعم (Soft Launch) — اكتبها كأنّها لصديق</div>
+    <h2 class="s-title" style="font-size:32px">رسالة <span class="acc">4 جمل</span> · لا 40 جملة</h2>
+    <div class="s-divider"></div>
+    <div class="grid-2" style="flex:1;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card" style="border-right:4px solid var(--gold)"><div class="card-title">جملة 1 · تحيّة شخصيّة</div><div class="card-text" style="font-size:13.5px">«أهلاً [اسم] — كيف الحال؟» — اسم الشخص بالاسم. <strong>لا «مرحبا بكم»</strong>.</div></div>
+        <div class="card" style="border-right:4px solid var(--accent)"><div class="card-title">جملة 2 · ما بنيت (جملة الحل)</div><div class="card-text" style="font-size:13.5px">«بنيت [اسم المنتج] يساعد [من] على [ماذا]». استدعِ الـPitch من اليوم الثاني.</div></div>
+        <div class="card" style="border-right:4px solid var(--highlight)"><div class="card-title">جملة 3 · ما تطلبه تحديداً</div><div class="card-text" style="font-size:13.5px"><strong>«جرّبه دقيقتين وقل لي رأيك»</strong> — لا «اشترك» ولا «شارك». اطلب التجربة فقط.</div></div>
+        <div class="card card-gold"><div class="card-title">جملة 4 · الرابط</div><div class="card-text" style="font-size:13.5px">رابط Render مباشرة · لا اختصار · لا توصيف إضافي. الرابط آخر سطر دائماً.</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card card-dark"><div class="card-title">📝 مثال جاهز</div><div class="card-text" style="font-size:13px;line-height:1.7">«أهلاً سعد — كيف حالك؟<br>بنيت أداة صغيرة اسمها <strong>صفّي</strong> تساعد المحاسبين على تنظيف ملفّات Excel في دقيقتَين.<br>تجرّبها 3 دقائق وتقول لي رأيك بصراحة؟<br>https://saffi.onrender.com»</div></div>
+        <div class="card card-red"><div class="card-title">🚫 ممنوعات قاتلة</div><div class="card-text" style="font-size:13px">❌ «شاركها مع أصدقائك»<br>❌ «اشترك في النشرة»<br>❌ «هل تعرف من يحتاجها؟»<br>❌ رسالة طويلة بفقرات<br>❌ نسخ-لصق نفس النصّ لـ20 شخصاً</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 23 · PROMPT 9 — 10 PERSONALIZED MESSAGES ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 5 · برومت 9</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 10 رسائل · 10 شخصيّات</span><span class="num">33 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">💌 برومت رقم 9 من 10 — يوظّف BRAIN.md (شبكتك) فعلياً</div>
+    <h2 class="s-title" style="font-size:30px">برومت <span class="acc">«10 رسائل إطلاق مخصّصة»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق · مع BRAIN.md + project_memory.md مفتوحَين</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> — قسم <strong># شبكتي</strong> فيه أسماء وعلاقات حقيقيّة.<br>
+        ◆ <span class="s">@project_memory.md</span> — جملة الحل + شريحة العميل + رابط Render.<br><br>
+        <span class="c"># قائمة الأشخاص (املأها قبل التشغيل)</span><br>
+        أعطيك 10 أشخاص — لكلّ منهم: الاسم · علاقتي به · مهنته · لماذا قد يهتمّ:<br><br>
+        1. [اسم] · [علاقة] · [مهنة] · [سبب اهتمام]<br>
+        2. ...<br>
+        ... (حتى 10)<br><br>
+        <span class="c"># المهمة</span><br>
+        اكتب لي <strong>10 رسائل واتساب مختلفة</strong> — واحدة لكلّ شخص — تتبع قالب الـ4 جمل:<br><br>
+        <span class="a">## شروط على كل رسالة</span><br>
+        ◆ تبدأ باسم الشخص شخصياً (لا «أهلاً جميعاً»).<br>
+        ◆ <strong>الجملة الثانية مخصّصة</strong>: تربط منتجي بمهنته أو ألمه تحديداً.<br>
+        ◆ <strong>الجملة الثالثة</strong> تطلب التجربة فقط — لا الشراء ولا المشاركة.<br>
+        ◆ السطر الأخير = الرابط فقط (من project_memory.md).<br>
+        ◆ كحدّ أقصى <strong>50 كلمة</strong> لكل رسالة.<br><br>
+        <span class="a">## شروط على المجموعة</span><br>
+        ◆ <strong>لا تكرار</strong> — كل رسالة مختلفة في الافتتاحيّة والربط.<br>
+        ◆ نبرة ودّيّة — كأنّك تكتب لصديق، لا لجمهور.<br>
+        ◆ كل رسالة بالعربية الفصيحة الخفيفة (لا عاميّة ثقيلة، لا فصحى صحفيّة).<br><br>
+        <span class="c"># مخرج مطلوب</span><br>
+        جدول من عمودَين:<br>
+        | اسم الشخص | الرسالة كاملة جاهزة للنسخ |<br><br>
+        <span class="c"># ممنوعات</span><br>
+        ◆ لا تستخدم الإيموجي إلّا في 2-3 رسائل كحدّ أقصى.<br>
+        ◆ لا تطلب «شارك مع غيرك».<br>
+        ◆ لا تذكر السعر — هذه رسالة تجربة لا بيع.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 24 · APPLY ROUND 4 ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 4 · التطبيق الحاسم</div></div>
+  <div class="s-foot"><span>اليوم الرابع · 15 دقيقة تغيّر علاقتك بالإطلاق</span><span class="num">34 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">⚡ نفّذ الآن — وستحصل على أوّل ردّ قبل الجولة السادسة</div>
+    <h2 class="s-title" style="font-size:32px">15 دقيقة · 4 خطوات · <span class="acc">لا تأجيل</span></h2>
+    <div class="s-divider"></div>
+    <div class="steps" style="gap:10px">
+      <div class="step-row"><div class="n">1</div><div class="body"><h5>افتح ورقة بيضاء — اكتب 10 أسماء الآن</h5><p>من شبكتك الحقيقيّة فقط. عائلة · زملاء · معارف من مشاريع سابقة. <strong>ليس متابعين على تويتر — أناس يعرفونك بالاسم.</strong></p></div></div>
+      <div class="step-row"><div class="n">2</div><div class="body"><h5>أضِف لكل اسم: علاقة + مهنة + سبب اهتمام</h5><p>إن لم تجد سبب اهتمام لشخص — احذفه. الـ10 يجب أن يكونوا من الشريحة المستهدفة (أو قريبين منها).</p></div></div>
+      <div class="step-row"><div class="n">3</div><div class="body"><h5>شغّل برومت 9 — انسخ الجدول الناتج</h5><p>راجع كل رسالة بعينك. عدّل كلمة أو اثنتين لتصبح أكثر «صوتك». <strong>لا تُرسل برومتاً لم تقرأه.</strong></p></div></div>
+      <div class="step-row" style="border:2px solid var(--gold);background:#fdf9f3"><div class="n" style="background:var(--highlight)">4</div><div class="body"><h5>أرسل أوّل 3 رسائل قبل نهاية الجولة (الآن!)</h5><p>الـ7 المتبقّية على مهلك في الاستراحة. <strong>القاعدة:</strong> من ردّ خلال ساعة → اشكره · اسأله سؤالاً واحداً عن تجربته. هذا أوّل عميل حقيقي.</p></div></div>
+    </div>
+    <div class="key" style="margin-top:14px;padding:12px 20px;background:linear-gradient(135deg,var(--highlight),var(--highlight-2))"><div class="key-ico" style="font-size:32px">🔥</div><div><h3 style="font-size:16px;margin:0 0 3px">من لا يرسل اليوم — لا يرسل أبداً</h3><p style="font-size:13.5px;margin:0">«غداً سأرسلها» = موت بطيء للمشروع. الإطلاق ليس قراراً — هو فعل. <strong>الفعل الآن.</strong></p></div></div>
+  </div>
+</section>
+
+<!-- ============== 25 · ROUND 5 COVER ============== -->
+<section class="slide round-cover">
+  <div class="num-big">6</div>
+  <div>
+    <div class="pre">الجولة السادسة</div>
+    <h2>حلقة التحسين<br><span style="color:var(--gold)">— الإطلاق ليس النهاية</span></h2>
+    <p class="sub">مستخدم ← ملاحظة ← تحسين ← مستخدم آخر. هذه حلقة لا تتوقّف. <strong style="color:var(--gold)">من يكسرها يموت منتجه في أسبوعَين</strong>. الجولة السادسة تعلّمك كيف تجمع الملاحظات وتحوّلها لتحسينات بدون أن تضيع.</p>
+    <div class="meta"><span>⏱ 50 دقيقة</span><span>❓ 4 أسئلة</span><span>📅 خطّة 30 يوم</span></div>
+  </div>
+</section>
+
+<!-- ============== 26 · 4 QUESTIONS ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 6 · 4 أسئلة بعد التجربة</div></div>
+  <div class="s-foot"><span>اليوم الرابع · اسأل عن السلوك لا الرأي (اختبار الأم)</span><span class="num">36 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">💬 4 أسئلة تطرحها على كلّ مستخدم بعد 24 ساعة من التجربة</div>
+    <h2 class="s-title">أسئلة عن <span class="acc">السلوك</span> · لا عن الرأي</h2>
+    <div class="s-divider"></div>
+    <div class="grid-2" style="flex:1;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card card-dark"><div class="card-num" style="color:var(--gold)">1</div><div class="card-title">ما الذي جعلك تجرّب؟</div><div class="card-text">يكشف لك ما الذي يبيع فعلاً في رسالتك — الجملة التي أقنعته. <strong>كرّرها</strong> في كل اتّصال قادم.</div></div>
+        <div class="card card-dark"><div class="card-num" style="color:var(--gold)">2</div><div class="card-title">ما اللحظة التي قلتَ فيها «هذا مفيد»؟</div><div class="card-text">يحدّد لك «الـAha Moment» — الميزة الذهبيّة. كل تحسيناتك القادمة تخدم وصول المستخدم لهذه اللحظة <strong>أسرع</strong>.</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="card card-red"><div class="card-num" style="color:#fff">3</div><div class="card-title">ما الذي كاد يجعلك تُغلق؟</div><div class="card-text">السؤال الأهمّ. هنا تخسر مستخدمين بصمت. <strong>أوّل تحسين دائماً</strong> = إصلاح ما يكسر اللحظة الأولى.</div></div>
+        <div class="card card-gold"><div class="card-num" style="color:#fff">4</div><div class="card-title">لمن تنصح به (بالاسم)؟</div><div class="card-text">إن أعطاك اسماً = عميل حقيقي. إن قال «الناس عموماً» = مجاملة. <strong>اطلب رقم الشخص</strong> الذي ذكره — هذا عميلك التالي.</div></div>
+      </div>
+    </div>
+    <div class="key" style="margin-top:14px;padding:12px 20px"><div class="key-ico" style="font-size:32px">🧠</div><div><h3 style="font-size:16px;margin:0 0 3px">تذكير من اليوم الثاني · اختبار الأم</h3><p style="font-size:13.5px;margin:0">لا تسأل: «هل أعجبك؟» — هذه دعوة للمجاملة. اسأل عن أفعال محدّدة فعلها فعلاً. الأرقام والقصص تكذب أقلّ من الآراء.</p></div></div>
+  </div>
+</section>
+
+<!-- ============== 27 · PROMPT 10 — ANALYZE FEEDBACK ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 6 · برومت 10 · الختامي</div></div>
+  <div class="s-foot"><span>اليوم الرابع · يكتب في BRAIN.md و project_memory.md معاً</span><span class="num">37 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">🔄 برومت رقم 10 من 10 — حلقة التحسين تعمل تلقائياً</div>
+    <h2 class="s-title" style="font-size:30px">برومت <span class="acc">«حلّل ملاحظاتي وحدّث الذاكرة»</span></h2>
+    <div class="s-divider"></div>
+    <div class="code rtl" style="flex:1">
+      <span class="code-tag right">📋 الصق بعد كل 5 ملاحظات تجمعها</span>
+      <div style="margin-top:16px">
+        <span class="c"># سياق إجباري</span><br>
+        ◆ <span class="s">@~/BRAIN.md</span> — العقل الأمّ.<br>
+        ◆ <span class="s">@project_memory.md</span> — ذاكرة المشروع.<br><br>
+        <span class="c"># المُدخل (الصقها أسفله)</span><br>
+        الملاحظات الخام من المستخدمين (نسخ مباشر من واتساب/مكالمات):<br>
+        <span class="a">"""</span><br>
+        — [اسم 1]: ...<br>
+        — [اسم 2]: ...<br>
+        — [اسم 3]: ...<br>
+        ... (حتى 5)<br>
+        <span class="a">"""</span><br><br>
+        <span class="c"># المهمة (3 مخرجات)</span><br><br>
+        <span class="a">## 1. تحديث project_memory.md</span><br>
+        أضف قسماً جديداً اسمه <strong>«## التعلّمات من المستخدمين»</strong> فيه:<br>
+        ◆ ما اللحظة الذهبيّة (Aha Moment) المتكرّرة؟<br>
+        ◆ ما الـ3 شكاوى الأكثر تكراراً؟<br>
+        ◆ ما الميّزات التي طُلبت ولم نخطّط لها؟<br><br>
+        <span class="a">## 2. تحديث BRAIN.md</span><br>
+        أضف سطراً واحداً تحت <strong># تعلّماتي</strong> بصيغة:<br>
+        <span class="s">[التاريخ] — أهمّ درس ريادي تعلّمته من هذه الجولة.</span><br>
+        مثال: «المستخدمون لا يقرؤون التعليمات — يضغطون أوّل زر».<br><br>
+        <span class="a">## 3. خطّة التحسين للأسبوع القادم</span><br>
+        قائمة من <strong>3 تحسينات فقط</strong> مرتّبة بالأولويّة:<br>
+        ◆ التحسين رقم 1 = ما يكسر اللحظة الأولى لأكثر من مستخدم.<br>
+        ◆ التحسين رقم 2 = ما يقصر الطريق إلى Aha Moment.<br>
+        ◆ التحسين رقم 3 = ميزة مطلوبة من 2+ مستخدمين.<br><br>
+        لكل تحسين: ما هو · لماذا الآن · الوقت التقديري · هل يحتاج برومتاً جديداً؟<br><br>
+        <span class="c"># قيود</span><br>
+        ◆ لا تخترع تحسينات لم تُذكر — اشتقّها من الملاحظات حصراً.<br>
+        ◆ لا تقترح ميّزات معقّدة — التحسين الجيد يُنفَّذ في &lt;3 ساعات.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 28 · 30-DAY PLAN ============== -->
+<section class="slide">
+  <div class="s-head"><div class="brand">المنتجات الرقمية <span>بالذكاء الاصطناعي</span></div><div class="meta">جولة 6 · ماذا بعد اليوم؟</div></div>
+  <div class="s-foot"><span>اليوم الرابع · خطّة الـ30 يوماً القادمة</span><span class="num">38 / 39</span></div>
+  <div class="s-body">
+    <div class="s-pre">📅 لا تُغلق الحاسوب — افتح التقويم</div>
+    <h2 class="s-title" style="font-size:32px">خطّة الـ<span class="acc">30 يوماً</span> القادمة</h2>
+    <div class="s-divider"></div>
+    <div class="weeks">
+      <div class="week first">
+        <div class="wn">الأسبوع 1</div>
+        <h5>10 مستخدمين · 10 ملاحظات</h5>
+        <p>أرسل الـ10 رسائل كاملةً · تابع شخصياً مع كلّ من ردّ · شغّل برومت 10 بعد كل 5 ملاحظات.</p>
+        <span class="tag">جمع</span>
+      </div>
+      <div class="week second">
+        <div class="wn">الأسبوع 2</div>
+        <h5>تحسين أعلى 3 شكاوى</h5>
+        <p>لا تضِف ميّزات جديدة. أصلح فقط ما يكسر التجربة الأولى. أعِد إرسال الرابط لمن اشتكى — أرِه التحسين.</p>
+        <span class="tag">إصلاح</span>
+      </div>
+      <div class="week third">
+        <div class="wn">الأسبوع 3</div>
+        <h5>أوّل عميل دافع</h5>
+        <p>اعرض خطّة «احترافي» على أنشط 3 مستخدمين · 50% خصم لأوّل شهر · هدفك ريال واحد فقط — يثبت أنّ المنتج له قيمة سوقيّة.</p>
+        <span class="tag">دفع</span>
+      </div>
+      <div class="week fourth">
+        <div class="wn">الأسبوع 4</div>
+        <h5>قرار: استمرار · تعديل · توقّف</h5>
+        <p>اقرأ قسم «التعلّمات» في project_memory.md · هل لديك إشارات حقيقيّة؟ · 3 خيارات: ضاعِف الجهد · غيّر الشريحة · انتقل لفكرة جديدة بنفس BRAIN.md.</p>
+        <span class="tag">قرار</span>
+      </div>
+    </div>
+    <div class="key" style="margin-top:12px;padding:12px 20px"><div class="key-ico" style="font-size:30px">🎯</div><div><h3 style="font-size:16px;margin:0 0 3px">قاعدة الـ30 يوماً</h3><p style="font-size:13.5px;margin:0">في نهاية الشهر — إن لم يدفع <strong>عميل واحد على الأقلّ</strong> أو يوصِ بك لشخص بالاسم → السوق يخبرك أنّ المنتج يحتاج محوراً (Pivot). الإصرار الأعمى ليس فضيلة.</p></div></div>
+  </div>
+</section>
+
+<!-- ============== 29 · CLOSING COVER ============== -->
+<section class="slide cover">
+  <div class="cover-wrap">
+    <span class="cover-badge">🎓 نهاية اليوم الرابع · نهاية الإطلاق</span>
+    <h1>أنت الآن <span>رائد أعمال رقمي</span></h1>
+    <div class="cover-line"></div>
+    <div class="cover-day">في 4 أيام · فكرة → منتج → رابط حيّ → مستخدمون حقيقيّون</div>
+    <div class="cover-tagline">الباقي عليك: تغذية BRAIN.md يومياً · 3 دقائق قبل النوم · لمدى الحياة</div>
+    <div class="cover-stats">
+      <div class="cover-stat"><span class="num">10</span><span class="lbl">برومتات احترافية</span></div>
+      <div class="cover-stat-divider"></div>
+      <div class="cover-stat"><span class="num">2</span><span class="lbl">ملفّا عقل دائمان</span></div>
+      <div class="cover-stat-divider"></div>
+      <div class="cover-stat"><span class="num">1</span><span class="lbl">منتج حيّ</span></div>
+    </div>
+  </div>
+  <div class="cover-foot">«الإطلاق ليس النهاية — هو شرط الوجود» · انطلق</div>
+</section>
+
+<script>
+// === حقن أزرار النسخ في كل البرومتات ===
+document.querySelectorAll('.code').forEach(code=>{
+  const btn=document.createElement('button');
+  btn.className='code-copy-btn';
+  btn.type='button';
+  btn.innerHTML='📋 نسخ';
+  btn.setAttribute('aria-label','نسخ البرومت');
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const clone=code.cloneNode(true);
+    clone.querySelectorAll('.code-tag,.code-copy-btn').forEach(n=>n.remove());
+    const text=clone.innerText.replace(/\n{3,}/g,'\n\n').trim();
+    const done=()=>{ btn.innerHTML='✓ تم النسخ'; btn.classList.add('copied');
+      setTimeout(()=>{ btn.innerHTML='📋 نسخ'; btn.classList.remove('copied'); },1600); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>{
+        const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+        ta.select();try{document.execCommand('copy');done();}catch(_){btn.innerHTML='✗ خطأ';}
+        ta.remove();
+      });
+    }else{
+      const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(_){btn.innerHTML='✗ خطأ';}
+      ta.remove();
+    }
+  });
+  code.appendChild(btn);
+});
+
+let fsIdx=0;
+const fsSlides=()=>document.querySelectorAll('.slide');
+function fitScale(){
+  const s=Math.min(window.innerWidth/1280,window.innerHeight/720);
+  document.documentElement.style.setProperty('--fs-scale',s);
+}
+function showSlide(i){
+  const s=fsSlides();if(i<0||i>=s.length)return;
+  s.forEach(el=>el.classList.remove('active'));
+  s[i].classList.add('active');fsIdx=i;
+  document.getElementById('fs-counter').textContent=(i+1)+' / '+s.length;
+}
+function enterPresent(){
+  document.body.classList.add('presenting');
+  document.getElementById('fs-counter').style.display='block';
+  fitScale();showSlide(fsIdx);
+}
+function exitPresent(){
+  document.body.classList.remove('presenting');
+  document.getElementById('fs-counter').style.display='none';
+  fsSlides().forEach(el=>el.classList.remove('active'));
+}
+function toggleFS(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+document.addEventListener('fullscreenchange',()=>{
+  const btn=document.getElementById('fs-btn');
+  if(document.fullscreenElement){ btn.textContent='✕'; enterPresent(); }
+  else{ btn.textContent='⛶'; exitPresent(); }
+});
+window.addEventListener('resize',()=>{ if(document.body.classList.contains('presenting'))fitScale(); });
+document.addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('presenting'))return;
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')showSlide(fsIdx+1);
+  else if(e.key==='ArrowRight'||e.key==='PageUp')showSlide(fsIdx-1);
+  else if(e.key==='Home')showSlide(0);
+  else if(e.key==='End')showSlide(fsSlides().length-1);
+  else if(e.key==='Escape')document.exitFullscreen();
+  else if(e.key.toLowerCase()==='f')toggleFS();
+});
+document.addEventListener('click',e=>{
+  if(!document.body.classList.contains('presenting'))return;
+  if(e.target.closest('button'))return;
+  const x=e.clientX,w=window.innerWidth;
+  if(x<w/2)showSlide(fsIdx+1);
+  else showSlide(fsIdx-1);
+});
+</script>
+</body>
+</html>
